@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, calc}
+
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhead[L]{Biol 216 -- The Respiratory System}
+\fancyhead[R]{Spring 2026}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{RoyalBlue}}{\thesubsection}{1em}{}
+
+\newtcolorbox{keybox}[1][]{colback=blue!5!white, colframe=MidnightBlue, title=#1, breakable}
+\newtcolorbox{warnbox}[1][]{colback=red!5!white, colframe=RedOrange, title=#1, breakable}
+\newtcolorbox{tipbox}[1][]{colback=green!5!white, colframe=OliveGreen, title=#1, breakable}
+\newtcolorbox{humorbox}[1][]{colback=violet!5!white, colframe=Plum, title=#1, breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{MidnightBlue} Biol 216 --- Topic 10: The Respiratory System}\\[6pt]
+{\large Pages 1--52 $\mid$ Spring 2026}\\[4pt]
+\textit{All content derived from the Biol 216 Topic 10 lecture slides.}
+\end{center}
+\vspace{0.5cm}
+
+%=============================================================================
+\section{Gas Exchange Fundamentals}
+%=============================================================================
+
+Breathing serves one core purpose: \textbf{gas exchange}---getting O$_2$ in and CO$_2$ out. Two operating features define every gas exchange system (p.\,3):
+\begin{enumerate}[nosep]
+    \item The \textbf{respiratory medium}: air or water.
+    \item The \textbf{respiratory surface}: a \emph{wetted epithelium} over which gas exchange occurs.
+\end{enumerate}
+
+Important features of respiratory surfaces include: thin walls (short diffusion distance), large surface area, moist epithelium, and good blood supply (p.\,3).
+
+\begin{keybox}[Ventilation vs.\ Perfusion (p.\,4)]
+\begin{itemize}[nosep]
+    \item \textbf{Ventilation}: flow of the respiratory medium (air/water) over the \emph{external} side of the respiratory surface.
+    \item \textbf{Perfusion}: flow of blood over the \emph{internal} side of the respiratory surface.
+\end{itemize}
+Gas exchange is driven by \textbf{simple diffusion} along concentration gradients. The \emph{area} of the respiratory surface determines the total quantity of gas exchanged (p.\,4).
+\end{keybox}
+
+\begin{tipbox}[Why ``Wetted'' Epithelium?]
+Gases dissolve in water before diffusing across cell membranes. Even in air-breathing animals, the respiratory surface must be moist for O$_2$ and CO$_2$ to dissolve and cross. Lungs solve this by saturating incoming air with water before it reaches the alveoli, which also \emph{reduces water loss} by evaporation (p.\,5).
+\end{tipbox}
+
+\begin{humorbox}[The Wet Requirement]
+Your lungs insist on keeping a moist interior. They're the one organ that went to great lengths to avoid drying out---a sensible strategy when your job is 20,000 breaths a day. Think of them as the humidifier your body didn't ask for but absolutely needs.
+\end{humorbox}
+
+%=============================================================================
+\section{The Mammalian Respiratory System: Anatomy}
+%=============================================================================
+
+\begin{keybox}[Airway Anatomy (pp.\,7--9)]
+Air follows this path:
+\[
+\text{Nose/Mouth} \rightarrow \text{Pharynx} \rightarrow \text{Larynx} \rightarrow \text{Trachea} \rightarrow \text{Bronchi} \rightarrow \text{Bronchioles} \rightarrow \textbf{Alveoli}
+\]
+\begin{itemize}[nosep]
+    \item Airways \textbf{filter}, \textbf{moisten}, and \textbf{warm} incoming air (p.\,7).
+    \item \textbf{Larynx, trachea, large bronchi}: non-muscular tubes with \textbf{cartilage rings} for structural support (p.\,9).
+    \item \textbf{Small bronchi and bronchioles}: contain \textbf{smooth muscle} that can adjust diameter (p.\,9).
+    \item \textbf{Bronchi} have \textbf{cilia} and \textbf{mucus-secreting cells}. Mucus traps dust, pollen, and bacteria; cilia move material up to the throat (mucociliary escalator) (p.\,9).
+    \item \textbf{Alveoli}: $\sim$150 million tiny air sacs, each surrounded by a dense capillary network---the actual gas exchange surface (p.\,9).
+\end{itemize}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.3cm,
+    box/.style={draw, rounded corners, fill=blue!5, text width=3.2cm, align=center, minimum height=0.8cm, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, MidnightBlue}
+]
+    \node[box] (nose) {Nose / Mouth};
+    \node[box, below of=nose] (phar) {Pharynx};
+    \node[box, below of=phar] (lar) {Larynx};
+    \node[box, below of=lar] (trach) {Trachea};
+    \node[box, below of=trach] (bronchi) {Bronchi};
+    \node[box, below of=bronchi] (boles) {Bronchioles};
+    \node[box, below of=boles, fill=green!10] (alv) {\textbf{Alveoli}\\(gas exchange)};
+    
+    \draw[arr] (nose) -- (phar);
+    \draw[arr] (phar) -- (lar);
+    \draw[arr] (lar) -- (trach);
+    \draw[arr] (trach) -- (bronchi);
+    \draw[arr] (bronchi) -- (boles);
+    \draw[arr] (boles) -- (alv);
+    
+    % Annotations
+    \node[font=\scriptsize, right=0.6cm, text width=3cm, gray] at (trach.east) {Cartilage rings\\(structural support)};
+    \node[font=\scriptsize, right=0.6cm, text width=3cm, gray] at (boles.east) {Smooth muscle\\(adjustable diameter)};
+    \node[font=\scriptsize, right=0.6cm, text width=3cm, OliveGreen] at (alv.east) {150 million sacs\\dense capillary beds};
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}[Cartilage vs.\ Smooth Muscle Distribution]
+Large airways (trachea, large bronchi) have \textbf{cartilage} but no significant smooth muscle---they need to stay open at all times. Small airways (bronchioles) have \textbf{smooth muscle} but no cartilage---they need adjustable diameter to regulate airflow. Mixing these up is a common exam error.
+\end{warnbox}
+
+%=============================================================================
+\section{Ventilation: Negative Pressure Breathing}
+%=============================================================================
+
+Mammals use \textbf{negative pressure breathing}: muscle contractions expand the lungs, \emph{lowering} air pressure inside, which pulls air in (p.\,5). This contrasts with positive pressure breathing (e.g., frogs), where air is \emph{forced} in by muscle contractions (p.\,5).
+
+\subsection{The Mechanics of Breathing}
+
+\begin{keybox}[Inhalation and Exhalation (pp.\,14, 16)]
+\textbf{Inhalation}:
+\begin{enumerate}[nosep]
+    \item Diaphragm contracts (moves down); external intercostal muscles contract (rib cage expands).
+    \item Thoracic volume \textbf{increases}.
+    \item By Boyle's Law ($P \propto 1/V$ at constant $T$), pressure inside the lungs \textbf{decreases} below atmospheric pressure ($P_{\text{alv}} < P_{\text{atm}}$).
+    \item Air rushes \textbf{into} the lungs.
+\end{enumerate}
+\textbf{Exhalation} (passive at rest):
+\begin{enumerate}[nosep]
+    \item Diaphragm and external intercostals \textbf{relax}.
+    \item Elastic recoil of lungs and chest wall decreases thoracic volume.
+    \item Pressure inside the lungs \textbf{increases} above atmospheric pressure ($P_{\text{alv}} > P_{\text{atm}}$).
+    \item Air is \textbf{expelled}.
+\end{enumerate}
+\textbf{Forced exhalation} (e.g., during exercise): internal intercostal muscles and abdominal muscles \emph{actively} contract to expel air more rapidly (p.\,10).
+\end{keybox}
+
+\begin{tipbox}[Boyle's Law Is the Whole Story (p.\,13)]
+The Ideal Gas Law: $PV = nRT$. At constant temperature and constant amount of gas: $P \propto 1/V$. Expand the chest $\rightarrow$ volume up $\rightarrow$ pressure down $\rightarrow$ air flows in (high to low pressure). Contract the chest $\rightarrow$ volume down $\rightarrow$ pressure up $\rightarrow$ air flows out. \emph{Every} aspect of breathing mechanics is a consequence of this one law.
+\end{tipbox}
+
+\subsection{Why the Lungs Follow the Chest Wall}
+The lungs are not directly attached to the chest wall. They expand because of the \textbf{pleural cavity} (p.\,11):
+\begin{itemize}[nosep]
+    \item \textbf{Pleura}: double layer of epithelial tissue. Inner (visceral) layer on lung surface; outer (parietal) layer on chest wall.
+    \item Fluid-filled \textbf{pleural space} between the layers allows frictionless movement.
+    \item \textbf{Negative intrapleural pressure} ($P_{ip}$) and \textbf{surface tension} of pleural fluid keep the lungs in close apposition with the chest wall (p.\,14).
+    \item Lungs are \textbf{elastic}: stretching stores energy released during passive exhalation (p.\,11).
+\end{itemize}
+
+\subsection{Pressure Terminology and the Breathing Cycle}
+\begin{keybox}[Pressure Definitions (pp.\,18--19)]
+\begin{itemize}[nosep]
+    \item $P_{\text{alv}}$ = \textbf{alveolar pressure} (pressure inside the alveoli).
+    \item $P_{ip}$ = \textbf{intrapleural pressure} (pressure in the pleural space). \emph{Always negative} under physiological conditions.
+    \item $P_{tp}$ = \textbf{transpulmonary pressure} = $P_{\text{alv}} - P_{ip}$. \emph{Always positive}---this is what holds the lungs open.
+    \item $P_{\text{atm}}$ = atmospheric pressure (760 mmHg at sea level). Pressures are given \emph{relative} to atmospheric (p.\,21).
+\end{itemize}
+\end{keybox}
+
+\begin{keybox}[Pressure Changes Through a Breath Cycle]
+\textbf{Between breaths} (end of expiration, p.\,22):
+\begin{itemize}[nosep]
+    \item No airflow: $P_{\text{alv}} = P_{\text{atm}} = 0$ (relative).
+    \item Lungs still contain air $\rightarrow$ $P_{tp}$ must be positive $\rightarrow$ $P_{ip}$ must be negative (e.g., $-4$ cmH$_2$O).
+\end{itemize}
+\textbf{Inspiration} (pp.\,20, 23):
+\begin{itemize}[nosep]
+    \item Chest wall expands $\rightarrow$ $P_{ip}$ becomes more negative (e.g., $-4 \rightarrow -7$).
+    \item $P_{tp}$ increases $\rightarrow$ lungs expand $\rightarrow$ $P_{\text{alv}}$ drops below $P_{\text{atm}}$ $\rightarrow$ air rushes in.
+    \item At peak inspiration: airflow momentarily = 0 ($P_{\text{alv}} = P_{\text{atm}}$), but $P_{ip} \approx -7$.
+\end{itemize}
+\textbf{Expiration} (p.\,24):
+\begin{itemize}[nosep]
+    \item Muscles relax $\rightarrow$ elastic recoil decreases lung volume $\rightarrow$ $P_{\text{alv}}$ rises above $P_{\text{atm}}$ $\rightarrow$ air flows out.
+    \item $P_{ip}$ returns toward $-4$.
+\end{itemize}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.3, yscale=0.7]
+    % Axes
+    \draw[-{Stealth}, thick] (0,-4) -- (0,3) node[above, font=\small] {Pressure};
+    \draw[-{Stealth}, thick] (0,0) -- (8,0) node[right, font=\small] {Time};
+    
+    % Atmospheric reference
+    \draw[dashed, gray] (0,0) -- (7.5,0) node[right, font=\scriptsize, gray] {$P_{\text{atm}}$};
+    
+    % Palv curve
+    \draw[very thick, MidnightBlue, smooth] plot coordinates {
+        (0.5,0) (1.5,-1.2) (2.5,0) (3.5,0) (4,1) (5,0) (5.5,0) (6.5,-1.2) (7.5,0)
+    };
+    \node[font=\scriptsize, MidnightBlue] at (1.5,-1.8) {$P_{\text{alv}}$};
+    
+    % Pip curve  
+    \draw[very thick, RedOrange, smooth] plot coordinates {
+        (0.5,-2) (1.5,-3) (2.5,-3.5) (3.5,-3) (4,-2.5) (5,-2) (5.5,-2) (6.5,-3) (7.5,-3.5)
+    };
+    \node[font=\scriptsize, RedOrange] at (3,-3.8) {$P_{ip}$ (always negative)};
+    
+    % Phase labels
+    \draw[decorate, decoration={brace, amplitude=4pt}] (0.5,2.5) -- (2.5,2.5)
+        node[midway, above=4pt, font=\scriptsize] {Inspiration};
+    \draw[decorate, decoration={brace, amplitude=4pt}] (3,2.5) -- (5,2.5)
+        node[midway, above=4pt, font=\scriptsize] {Expiration};
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}[Intrapleural Pressure Is ALWAYS Negative]
+If $P_{ip}$ ever becomes positive (e.g., puncture wound to the chest wall $=$ pneumothorax), the transpulmonary pressure drops to zero or becomes negative, and the lung \textbf{collapses}. The negative $P_{ip}$ is what keeps the lung inflated between breaths. This is a high-yield concept.
+\end{warnbox}
+
+\begin{humorbox}[Negative Pressure Breathing]
+Your lungs work like a syringe: pull the plunger back (diaphragm down) $\rightarrow$ create a vacuum $\rightarrow$ air rushes in. Frogs, meanwhile, literally swallow air like they're chugging a drink. Mammals evolved the more elegant approach, which is why we can run marathons and frogs can only manage a series of panicked hops.
+\end{humorbox}
+
+%=============================================================================
+\section{Lung Volumes and Compliance}
+%=============================================================================
+
+\begin{keybox}[Lung Volumes (p.\,12)]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Volume} & \textbf{Definition} & \textbf{Typical Value} \\
+\midrule
+\textbf{Tidal volume} & Air moved in/out per normal breath & $\sim$500 mL \\
+\textbf{Vital capacity} & Maximum air inhaled + exhaled & M: 4800 mL; F: 3400 mL \\
+\textbf{Residual volume} & Air remaining after maximal exhale & M: 1200 mL; F: 1000 mL \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\subsection{Lung Compliance}
+\textbf{Compliance} = measure of the ease of lung expansion. Two determinants (p.\,25):
+\begin{enumerate}[nosep]
+    \item \textbf{Stretchability} of lung tissue: greater compliance = easier to expand at any given change in transpulmonary pressure.
+    \item \textbf{Surface tension}: attractive forces between water molecules in the fluid film lining the alveoli tend to \emph{collapse} alveoli.
+\end{enumerate}
+
+\begin{keybox}[Surfactant (p.\,25)]
+\textbf{Surfactant}: a mixture of lipoprotein molecules produced by \textbf{type II pneumocytes} (alveolar cells). It forms a monolayer over the alveolar fluid surface, \textbf{reducing surface tension} and \textbf{increasing lung compliance} (making the lungs easier to inflate).
+
+Without surfactant, the high surface tension in tiny alveoli would cause them to collapse (atelectasis). Premature infants often lack sufficient surfactant $\rightarrow$ respiratory distress syndrome.
+\end{keybox}
+
+\begin{tipbox}[Surface Tension Analogy]
+Think of blowing up a wet balloon---the water molecules clinging to the inside resist expansion. Surfactant is like coating the inside with soap: it breaks the surface tension, making inflation dramatically easier. In alveoli, this is literally a life-or-death function.
+\end{tipbox}
+
+\begin{humorbox}[Surfactant Appreciation]
+Surfactant is the unsung hero of respiration. Without it, every breath would feel like inflating a balloon made of cling wrap. Type II pneumocytes don't get enough credit---they're basically the lubrication department of the lungs, and their product keeps you alive 20,000 times a day.
+\end{humorbox}
+
+%=============================================================================
+\section{Positive vs.\ Negative Pressure Rooms}
+%=============================================================================
+
+A practical application of pressure principles (p.\,6):
+\begin{itemize}[nosep]
+    \item \textbf{Negative pressure room}: Air flows \emph{into} the room (lower pressure inside). Used for patients with \textbf{highly infectious diseases} (e.g., COVID-19)---prevents contaminated air from escaping.
+    \item \textbf{Positive pressure room}: Air flows \emph{out} of the room (higher pressure inside). Used for patients with \textbf{severely compromised immune systems}---prevents outside pathogens from entering.
+\end{itemize}
+
+\begin{tipbox}[Pressure Room Logic]
+Infectious patient = you want to keep \emph{their} air \emph{in} $\rightarrow$ negative pressure (air gets sucked in, not pushed out). Immunocompromised patient = you want to keep \emph{outside} air \emph{out} $\rightarrow$ positive pressure (clean air pushes outward through any gaps).
+\end{tipbox}
+
+%=============================================================================
+\section{Control of Breathing}
+%=============================================================================
+
+The goal of respiratory control is to \textbf{optimize gas exchange}: match airflow and blood flow in the lungs and link breathing rate/depth to the body's O$_2$ and CO$_2$ needs (p.\,28).
+
+\subsection{Central Regulation: The Medullary Respiratory Center}
+\begin{keybox}[Neural Control of Breathing (pp.\,28--32)]
+Breathing rhythm is generated and regulated by neurons in the \textbf{medulla}:
+\begin{enumerate}[nosep]
+    \item \textbf{DRG (Dorsal Respiratory Group)} (p.\,31):
+    \begin{itemize}[nosep]
+        \item Primarily active during \textbf{inspiration}.
+        \item Sends signals to the \textbf{phrenic nerve} (innervates diaphragm) and intercostal nerves.
+        \item Stimulates inspiratory muscles.
+    \end{itemize}
+    \item \textbf{VRG (Ventral Respiratory Group)} (p.\,32):
+    \begin{itemize}[nosep]
+        \item Active during \textbf{both inspiration and expiration}.
+        \item Adds to rate and depth of breathing; stimulates \textbf{forceful exhalation} (e.g., during exercise).
+        \item Contains the \textbf{Pre-B\"otzinger complex}: believed to be the \textbf{respiratory rhythm generator}.
+    \end{itemize}
+\end{enumerate}
+Inspiration is initiated by a burst of APs in spinal motor nerves to inspiratory muscles. When APs cease, muscles relax $\rightarrow$ passive expiration via elastic recoil (p.\,29). During quiet breathing, expiration requires little or no active muscle contraction (p.\,29).
+\end{keybox}
+
+\begin{warnbox}[Destruction of Motor Nerves = Death (p.\,28)]
+The diaphragm and intercostal muscles are \textbf{skeletal muscles}---they contract only when their motor nerves stimulate them. If these motor nerves are destroyed (e.g., high spinal cord injury), the muscles cannot contract, and breathing stops. The lungs have no intrinsic ability to inflate themselves.
+\end{warnbox}
+
+\subsection{Chemoreceptor Control}
+\begin{keybox}[Peripheral and Central Chemoreceptors (pp.\,34--35)]
+\textbf{Peripheral chemoreceptors} (carotid bodies, aortic bodies): respond to changes in arterial blood.
+\begin{itemize}[nosep]
+    \item Stimulated by: (1) decreased $P_{\text{O}_2}$ (hypoxia), (2) increased H$^+$ (metabolic acidosis), (3) increased $P_{\text{CO}_2}$ (respiratory acidosis).
+\end{itemize}
+\textbf{Central chemoreceptors} (in the medulla): respond to changes in brain extracellular fluid.
+\begin{itemize}[nosep]
+    \item Stimulated by increased $P_{\text{CO}_2}$ via the reaction:
+    \[
+    \text{CO}_2 + \text{H}_2\text{O} \rightarrow \text{H}_2\text{CO}_3 \rightarrow \text{HCO}_3^- + \text{H}^+
+    \]
+    The resulting increase in H$^+$ is what the central chemoreceptors actually detect.
+\end{itemize}
+Both send excitatory input to the medullary respiratory center $\rightarrow$ adjust rate and depth of breathing (p.\,34).
+\end{keybox}
+
+\begin{tipbox}[CO$_2$ Is the Primary Drive]
+Most people think breathing is driven by ``needing oxygen.'' In reality, the \emph{primary} stimulus for increasing ventilation is \textbf{rising CO$_2$} (via the H$^+$ it generates), not falling O$_2$. O$_2$ levels must drop significantly before they become a major stimulus (the peripheral chemoreceptors respond, but the central ones don't directly sense O$_2$). This is why hyperventilation (blowing off CO$_2$) can make you pass out---low CO$_2$ removes the drive to breathe.
+\end{tipbox}
+
+\subsection{Local Control in the Lungs}
+\begin{keybox}[Ventilation--Perfusion Matching (p.\,37)]
+If airflow to a region of the lung decreases below capillary blood flow, local O$_2$ levels \textbf{fall}. In response, smooth muscle in the walls of local pulmonary arterioles \textbf{contracts} (vasoconstriction), reducing blood flow to that poorly ventilated region. This redirects blood to better-ventilated areas, optimizing gas exchange.
+\end{keybox}
+
+\begin{warnbox}[Pulmonary vs.\ Systemic Vasoconstriction Response]
+This is the \emph{opposite} of what happens in systemic circulation, where low O$_2$ causes \textbf{vasodilation} (to bring more blood/O$_2$ to the tissue). In the lungs, low O$_2$ causes \textbf{vasoconstriction} to \emph{redirect} blood away from poorly ventilated areas. Don't mix these up---they serve different purposes.
+\end{warnbox}
+
+\begin{humorbox}[The Lung's Quality Control]
+The lung's local control is basically a quality inspector. ``This alveolus isn't getting enough air? Redirect the blood elsewhere---no point sending customers to a closed restaurant.'' Meanwhile, systemic circulation does the opposite: ``This tissue is starving for O$_2$? Open the floodgates!'' Same molecule, opposite responses, both perfectly logical in context.
+\end{humorbox}
+
+%=============================================================================
+\section{Gas Transport and Partial Pressures}
+%=============================================================================
+
+\subsection{Dalton's Law and Partial Pressures}
+\begin{keybox}[Dalton's Law (p.\,38)]
+The partial pressure of each gas in a mixture is independent of the other gases. The sum of all partial pressures = total pressure.
+
+Air is 21\% O$_2$, so at sea level:
+\[
+P_{\text{O}_2} = 0.21 \times 760 \text{ mmHg} = 160 \text{ mmHg}
+\]
+Gases diffuse from regions of \textbf{higher} partial pressure to regions of \textbf{lower} partial pressure. No membrane poses a barrier to O$_2$ or CO$_2$ diffusion (p.\,38).
+\end{keybox}
+
+\begin{itemize}[nosep]
+    \item $P_{\text{O}_2}$ is higher in alveolar air than in pulmonary capillary blood $\rightarrow$ O$_2$ diffuses \emph{into} blood.
+    \item $P_{\text{CO}_2}$ is higher in pulmonary capillary blood than in alveolar air $\rightarrow$ CO$_2$ diffuses \emph{out} of blood into alveoli.
+\end{itemize}
+
+\begin{tipbox}[Why Exhaled Air Still Has Lots of O$_2$ (pp.\,39--40)]
+Exhaled air is $\sim$15.7\% O$_2$ ($P_{\text{O}_2} \approx 120$ mmHg)---still quite rich in oxygen. Why?
+\begin{enumerate}[nosep]
+    \item We don't expel \emph{all} the air from our lungs each breath (residual volume + dead space).
+    \item Exhaled air is a \emph{mixture} of fresh air (in dead space, which never reached alveoli) and ``used'' alveolar air.
+    \item Not all the incoming fresh air reaches the alveoli.
+\end{enumerate}
+This is why mouth-to-mouth resuscitation works---exhaled air has enough O$_2$ to sustain someone.
+\end{tipbox}
+
+%=============================================================================
+\section{Oxygen Transport: Hemoglobin}
+%=============================================================================
+
+\begin{keybox}[Hemoglobin and O$_2$ (pp.\,41--42)]
+\begin{itemize}[nosep]
+    \item Most O$_2$ entering blood binds to \textbf{hemoglobin} (Hb) inside erythrocytes.
+    \item Each Hb molecule has \textbf{4 heme groups}, each containing an Fe$^{2+}$ ion that \emph{reversibly} binds one O$_2$ molecule $\rightarrow$ up to 4 O$_2$ per Hb.
+    \item Blood with Hb carries \textbf{60$\times$ more O$_2$} than if O$_2$ were simply dissolved in plasma (p.\,41).
+    \item Binding of O$_2$ to Hb is enhanced by \textbf{cooperativity}: binding of the first O$_2$ increases the affinity for the next, and so on.
+\end{itemize}
+\end{keybox}
+
+\subsection{The Oxygen--Hemoglobin Dissociation Curve}
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.07, yscale=0.045]
+    % Axes
+    \draw[-{Stealth}, thick] (0,0) -- (110,0) node[right, font=\small] {$P_{\text{O}_2}$ (mmHg)};
+    \draw[-{Stealth}, thick] (0,0) -- (0,110) node[above, font=\small] {\% Hb Saturation};
+    
+    % Tick marks
+    \foreach \x in {20,40,60,80,100} {
+        \draw (\x,0) -- (\x,-2) node[below, font=\scriptsize] {\x};
+    }
+    \foreach \y in {20,40,60,80,100} {
+        \draw (0,\y) -- (-2,\y) node[left, font=\scriptsize] {\y};
+    }
+    
+    % Sigmoid curve (pH 7.4)
+    \draw[very thick, MidnightBlue, smooth] plot coordinates {
+        (0,0) (10,10) (20,30) (30,55) (40,75) (50,85) (60,90) (70,95) (80,97) (90,98) (100,99)
+    };
+    
+    % Right-shifted curve (pH 7.2 / active tissue)
+    \draw[thick, RedOrange, smooth, dashed] plot coordinates {
+        (0,0) (10,5) (20,18) (30,38) (40,58) (50,72) (60,82) (70,88) (80,93) (90,96) (100,98)
+    };
+    
+    % Annotations
+    \draw[dashed, gray] (40,0) -- (40,75);
+    \draw[dashed, gray] (0,75) -- (40,75);
+    \node[font=\scriptsize, text width=2.5cm, align=center] at (75,50) {pH 7.4\\(normal)};
+    \node[font=\scriptsize, text width=2.5cm, align=center, RedOrange] at (75,35) {pH 7.2\\(active tissue)};
+    
+    % Flat region annotation
+    \draw[decorate, decoration={brace, amplitude=3pt, mirror}] (60,105) -- (100,105);
+    \node[font=\scriptsize, above] at (80,108) {\textbf{Safety margin}};
+    
+    % Steep region annotation
+    \draw[decorate, decoration={brace, amplitude=3pt}] (-8,10) -- (-8,75);
+    \node[font=\scriptsize, left, text width=1.8cm, align=right] at (-12,42) {Steep: O$_2$ readily released};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Key Features of the Dissociation Curve (pp.\,44--46)]
+\textbf{Flat upper region} (60--100 mmHg):
+\begin{itemize}[nosep]
+    \item Even if $P_{\text{O}_2}$ drops from 100 to 60 mmHg, Hb saturation only drops from $\sim$99\% to $\sim$90\%.
+    \item This is a \textbf{safety factor}: you have a large reserve. Even at altitude or with mild lung disease, Hb remains well-saturated.
+\end{itemize}
+\textbf{Steep lower region} (0--50 mmHg):
+\begin{itemize}[nosep]
+    \item A small drop in $P_{\text{O}_2}$ causes a \textbf{large release} of O$_2$ from Hb.
+    \item This is where active tissues operate---they can access O$_2$ efficiently when they need it most.
+\end{itemize}
+At rest, Hb is still $\sim$80\% saturated at $P_{\text{O}_2} = 40$ mmHg $\rightarrow$ the body maintains a \textbf{reserve} for increased demand (p.\,46).
+\end{keybox}
+
+\subsection{Factors That Shift the Curve (O$_2$ Unloading)}
+\begin{keybox}[Bohr Effect and Related Factors (pp.\,43, 47--49)]
+In active tissues, several factors \textbf{decrease} Hb's affinity for O$_2$ (right-shift the curve), promoting O$_2$ release:
+\begin{enumerate}[nosep]
+    \item \textbf{Increased CO$_2$}: CO$_2$ binds Hb at the $\alpha$-amino group, causing a conformational change that reduces O$_2$ affinity.
+    \item \textbf{Decreased pH} (increased H$^+$): from CO$_2$ or lactic acid production (\textbf{Bohr effect}). H$^+$ binds Hb, reducing O$_2$ affinity.
+    \item \textbf{Increased temperature}: heat from active muscles reduces Hb--O$_2$ affinity.
+\end{enumerate}
+All three alter Hb's conformation, making it release O$_2$ more readily in exactly the tissues that need it most (pp.\,47--48).
+\end{keybox}
+
+\begin{tipbox}[The Elegance of Hemoglobin]
+Hemoglobin is a masterclass in allosteric regulation. In the lungs: high $P_{\text{O}_2}$, low CO$_2$, pH 7.4, cooler blood $\rightarrow$ Hb \emph{grabs} O$_2$ avidly (cooperativity helps). In active muscles: low $P_{\text{O}_2}$, high CO$_2$, lower pH, warmer blood $\rightarrow$ Hb \emph{dumps} O$_2$ exactly where it's needed. Same protein, opposite behaviors, perfectly matched to context.
+\end{tipbox}
+
+\begin{humorbox}[Hemoglobin's Double Life]
+In the lungs, hemoglobin is an enthusiastic collector: ``O$_2$! I'll take four, please!'' In the muscles, it's a reluctant donor: ``Fine, the pH is low, it's hot, CO$_2$ is everywhere---take your oxygen and leave me alone.'' It's the same molecule having completely opposite moods depending on the neighborhood. Hemoglobin invented being ``a different person at work vs.\ at home'' long before we did.
+\end{humorbox}
+
+%=============================================================================
+\section{CO$_2$ Transport}
+%=============================================================================
+
+\begin{keybox}[CO$_2$ Transport from Tissues to Lungs (pp.\,50--51)]
+CO$_2$ is produced by cellular metabolism in active tissues. $P_{\text{CO}_2}$ is higher in tissues than in blood $\rightarrow$ CO$_2$ diffuses into blood. It travels in \textbf{three forms}:
+\begin{enumerate}[nosep]
+    \item \textbf{Dissolved in plasma}: $\sim$10\% of CO$_2$.
+    \item \textbf{As bicarbonate (HCO$_3^-$)}: $\sim$70\% of CO$_2$. Converted by carbonic anhydrase in RBCs:
+    \[
+    \text{CO}_2 + \text{H}_2\text{O} \xrightarrow{\text{carbonic anhydrase}} \text{H}_2\text{CO}_3 \rightarrow \text{HCO}_3^- + \text{H}^+
+    \]
+    The H$^+$ produced is buffered by hemoglobin and plasma proteins.
+    \item \textbf{Bound to hemoglobin}: $\sim$20\% of CO$_2$ (binds to amino groups on Hb, not the heme iron).
+\end{enumerate}
+\textbf{In the lungs} (p.\,51): $P_{\text{CO}_2}$ is higher in blood than in alveolar air. All reactions above are \textbf{reversed}:
+\begin{itemize}[nosep]
+    \item HCO$_3^-$ converts back to CO$_2$.
+    \item CO$_2$ detaches from Hb.
+    \item CO$_2$ diffuses from blood into alveolar air and is exhaled.
+\end{itemize}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, fill=blue!5, text width=3.5cm, align=center, minimum height=1.2cm, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick, MidnightBlue}
+]
+    % Tissues
+    \node[box, fill=orange!10] (tissue) at (0,0) {\textbf{Active Tissues}\\High $P_{\text{CO}_2}$};
+    
+    % Blood
+    \node[box] (blood) at (5,0) {\textbf{Blood}};
+    
+    % Lungs
+    \node[box, fill=green!10] (lungs) at (10,0) {\textbf{Lungs}\\Low $P_{\text{CO}_2}$};
+    
+    % Tissue to blood
+    \draw[arr] (tissue) -- (blood) node[midway, above, font=\scriptsize] {CO$_2$ diffuses in};
+    
+    % Blood to lungs
+    \draw[arr] (blood) -- (lungs) node[midway, above, font=\scriptsize] {CO$_2$ diffuses out};
+    
+    % Transport forms below
+    \node[font=\scriptsize, text width=4cm, align=center] at (5,-1.8) {
+        10\% dissolved\\
+        70\% as HCO$_3^-$\\
+        20\% on Hb
+    };
+    
+    % Reaction
+    \node[font=\scriptsize, text width=4cm, align=center, gray] at (5,-3) {
+        CO$_2$ + H$_2$O $\rightleftharpoons$ H$_2$CO$_3$ $\rightleftharpoons$ HCO$_3^-$ + H$^+$
+    };
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}[CO$_2$ Binds a Different Site Than O$_2$]
+O$_2$ binds the \textbf{iron} in the heme group. CO$_2$ binds the \textbf{amino groups} on the globin protein chains. They are \emph{not} competing for the same binding site. However, CO$_2$ binding does change Hb's conformation, which \emph{reduces} O$_2$ affinity---an indirect competition that conveniently helps O$_2$ unloading in active tissues.
+\end{warnbox}
+
+\begin{humorbox}[The Bicarbonate Shuttle]
+70\% of CO$_2$ doesn't travel as CO$_2$ at all---it gets chemically disguised as bicarbonate (HCO$_3^-$) for the trip through the blood, then converts back to CO$_2$ at the lungs just in time to be exhaled. It's the molecular equivalent of a spy changing disguises during transit. Carbonic anhydrase is the wardrobe department.
+\end{humorbox}
+
+%=============================================================================
+\section{Conceptual Quiz Questions}
+%=============================================================================
+
+\begin{enumerate}
+
+\item A patient has a chest wound that allows air to enter the pleural space (pneumothorax). Using the concepts of transpulmonary pressure, explain mechanistically why the affected lung collapses. What happens to $P_{ip}$, $P_{tp}$, and lung volume? (pp.\,11, 14, 18--19)
+
+\item During exercise, breathing rate and depth increase dramatically. Trace the \emph{complete} control pathway: starting from the metabolic change in active muscles, through chemoreceptors, to the medullary respiratory center, to the effector muscles. Specify which chemoreceptors respond and what stimuli they detect. (pp.\,28--35)
+
+\item A premature infant is born with insufficient surfactant production. (a) Explain why this makes breathing difficult using the concepts of surface tension and lung compliance. (b) If untreated, predict the effect on alveolar stability. (c) Why are larger alveoli less affected than smaller ones? (p.\,25)
+
+\item The oxygen--hemoglobin dissociation curve has a flat upper region and a steep lower region. Explain the physiological advantage of \emph{each} region separately. Why would a completely linear O$_2$--Hb curve (where \% saturation = $P_{\text{O}_2}$) be disadvantageous? (pp.\,44--46)
+
+\item An athlete trains at high altitude (lower atmospheric $P_{\text{O}_2}$) for 6 weeks, then competes at sea level. Using the dissociation curve and the concept of safety margins, explain why the athlete's performance at sea level might initially improve. (pp.\,38, 44--46)
+
+\item In the systemic capillaries, low O$_2$ causes \emph{vasodilation}. In the pulmonary capillaries, low O$_2$ causes \emph{vasoconstriction}. These seem contradictory. Explain the physiological logic behind each response and why both serve the same ultimate goal. (p.\,37, and Topic 9 content)
+
+\item A student claims: ``CO$_2$ and O$_2$ compete for the same binding site on hemoglobin.'' Identify the errors in this statement and provide the corrected version, including the actual binding sites and how CO$_2$ binding \emph{indirectly} affects O$_2$ transport. (pp.\,41, 47, 50)
+
+\item Calculate the partial pressure of O$_2$ in a city at 5000 m altitude where atmospheric pressure is 405 mmHg. Compare this to sea-level $P_{\text{O}_2}$. Using the dissociation curve, predict approximate Hb saturation at this altitude and explain the physiological consequence. (p.\,38)
+
+\item Explain why hyperventilation (rapid deep breathing) can cause you to pass out, even though it increases O$_2$ intake. Your answer must reference the role of CO$_2$ and H$^+$ in driving ventilation. (pp.\,34--35)
+
+\item A patient has a condition where their diaphragm is paralyzed but their intercostal muscles still function. (a) Can they still breathe? (b) What limitations would they experience? (c) What if \emph{both} the diaphragm and intercostals are paralyzed? (pp.\,28--29, 31--32)
+
+\item Trace the journey of a CO$_2$ molecule from its production in a muscle cell mitochondrion to its exhalation from the lungs. At each step, state the driving force for movement and the form CO$_2$ takes. (pp.\,50--51)
+
+\item A patient's blood pH drops from 7.4 to 7.2 due to lactic acid accumulation during intense exercise. Using the Bohr effect, predict: (a) the effect on O$_2$ delivery to active muscles, (b) the effect on the dissociation curve, and (c) why this response is beneficial rather than harmful during exercise. (pp.\,43, 47--49)
+
+\item Explain how the same molecule (hemoglobin) can behave as an O$_2$ \emph{loader} in the lungs and an O$_2$ \emph{unloader} in the tissues without any covalent modification. What environmental factors switch its behavior, and what molecular mechanism allows this? (pp.\,42--43, 47--48)
+
+\end{enumerate}
+
+%=============================================================================
+\section{Answer Key}
+%=============================================================================
+
+\begin{enumerate}
+
+\item Normally, $P_{ip}$ is negative, creating a positive $P_{tp} = P_{\text{alv}} - P_{ip}$ that holds the lung open. When air enters the pleural space (pneumothorax), $P_{ip}$ rises toward atmospheric pressure (becomes less negative or even positive). $P_{tp}$ drops toward zero or becomes negative. Since the elastic lung naturally tends to recoil inward, and there is no longer a positive transpulmonary pressure opposing this recoil, the lung collapses. Lung volume drops to near residual volume. The other lung may still function if the mediastinum provides a seal. (pp.\,11, 14, 18--19)
+
+\item Active muscles consume O$_2$ and produce CO$_2$ and H$^+$ (from lactic acid and from CO$_2 + \text{H}_2\text{O} \rightarrow \text{H}^+$). (1) Peripheral chemoreceptors (carotid and aortic bodies) detect decreased $P_{\text{O}_2}$, increased $P_{\text{CO}_2}$, and increased H$^+$. (2) Central chemoreceptors (medulla) detect increased H$^+$ in brain ECF caused by CO$_2$ diffusing across the blood--brain barrier. (3) Both send excitatory signals to the medullary respiratory center (DRG and VRG). (4) DRG fires more intensely $\rightarrow$ phrenic nerve and intercostal nerves increase stimulation to diaphragm and intercostals $\rightarrow$ deeper inspiration. VRG adds active expiration for faster ventilation. (pp.\,28--35)
+
+\item (a) Without surfactant, surface tension in alveolar fluid is unopposed. This makes alveoli resist expansion---lung compliance drops dramatically. Each breath requires far more work (more negative $P_{ip}$ needed to generate the same $P_{tp}$). (b) Small alveoli tend to collapse (atelectasis) because, by the Law of Laplace ($P = 2T/r$), smaller radius + high surface tension = higher collapsing pressure. (c) Larger alveoli have a bigger radius, so the collapsing pressure ($2T/r$) is lower---they're relatively more stable even with high surface tension. Surfactant preferentially reduces surface tension more in smaller alveoli (higher surfactant concentration per unit area), which normally equalizes pressures across different-sized alveoli. (p.\,25)
+
+\item \textbf{Flat region} (60--100 mmHg): Hb remains nearly fully saturated even if $P_{\text{O}_2}$ drops moderately. This is a safety margin---at altitude, with mild lung disease, or during moderate hypoventilation, O$_2$ loading is barely affected. \textbf{Steep region} (0--50 mmHg): A small drop in $P_{\text{O}_2}$ releases a large amount of O$_2$. This is where active tissues operate---they can extract O$_2$ efficiently. A \emph{linear} curve would mean proportional loading/unloading at all pressures: at 60 mmHg, Hb would only be 60\% saturated (vs.\ 90\% on the sigmoid curve)---poor loading even at rest. And at 40 mmHg, only 40\% saturated---less O$_2$ available as reserve. The sigmoid shape optimizes both loading and unloading. (pp.\,44--46)
+
+\item At high altitude, lower $P_{\text{O}_2}$ stimulates increased erythropoietin production $\rightarrow$ more RBCs and hemoglobin. When the athlete returns to sea level, atmospheric $P_{\text{O}_2}$ is back to 160 mmHg. On the flat part of the curve, Hb is fully saturated regardless---but now there is \emph{more} Hb total. More Hb $\times$ same saturation = more total O$_2$ carried per liter of blood = enhanced O$_2$ delivery to muscles. This advantage persists until RBC production normalizes to sea-level demands. (pp.\,38, 44--46)
+
+\item \textbf{Systemic capillaries}: low O$_2$ means tissue is metabolically active and needs more blood. Vasodilation increases blood flow to deliver more O$_2$---this serves the \emph{tissue's} needs. \textbf{Pulmonary capillaries}: low O$_2$ means that region of the lung is poorly ventilated---sending blood there would be wasteful (blood wouldn't get oxygenated). Vasoconstriction redirects blood to better-ventilated regions. Both responses serve the same ultimate goal: \textbf{maximizing O$_2$ delivery to tissues}. Systemic vessels optimize delivery; pulmonary vessels optimize loading. (p.\,37)
+
+\item Errors: (1) CO$_2$ and O$_2$ do \emph{not} bind the same site. O$_2$ binds the \textbf{iron (Fe$^{2+}$) in the heme group}. CO$_2$ binds \textbf{amino groups on the globin protein chains}. (2) They are not in direct competition. Corrected version: ``CO$_2$ binds to amino groups on hemoglobin (forming carbaminohemoglobin), while O$_2$ binds to the heme iron. CO$_2$ binding causes a conformational change in Hb that \emph{indirectly reduces} its affinity for O$_2$, promoting O$_2$ release in active tissues.'' This is part of the Bohr effect. (pp.\,41, 47, 50)
+
+\item $P_{\text{O}_2} = 0.21 \times 405 = 85$ mmHg (vs.\ 160 mmHg at sea level). From the dissociation curve, at 85 mmHg, Hb is still $\sim$95--97\% saturated (flat region)---the safety margin is working. However, alveolar $P_{\text{O}_2}$ would be even lower ($\sim$45--50 mmHg after humidification and mixing), where Hb saturation drops to $\sim$80--85\%. This means reduced O$_2$ loading, leading to hypoxia---shortness of breath, fatigue, and activation of compensatory mechanisms (increased ventilation, increased RBC production). (p.\,38)
+
+\item Hyperventilation rapidly blows off CO$_2$. Since CO$_2$ is the \emph{primary} stimulus for breathing (via H$^+$ generation detected by central chemoreceptors), low CO$_2$ $\rightarrow$ low H$^+$ $\rightarrow$ chemoreceptors stop stimulating the medullary center $\rightarrow$ the drive to breathe is \emph{suppressed}. Meanwhile, cerebral arteries constrict in response to low CO$_2$ (CO$_2$ normally causes vasodilation), reducing blood flow to the brain $\rightarrow$ lightheadedness or fainting. O$_2$ levels may actually be fine throughout---the problem is entirely CO$_2$-mediated. (pp.\,34--35)
+
+\item (a) Yes, they can still breathe---intercostal muscles can expand the rib cage, changing thoracic volume. (b) Limitations: the diaphragm is the \emph{primary} inspiratory muscle; without it, tidal volume and vital capacity are significantly reduced. Exercise tolerance would be very low. Deep breaths would be difficult. (c) If both are paralyzed, the patient \emph{cannot breathe independently}. There are no other muscles that can adequately expand the thorax. Mechanical ventilation would be required---this is what happens in high cervical spinal cord injuries (C3--C5 injuries sever the phrenic nerve). (pp.\,28--29, 31--32)
+
+\item (1) CO$_2$ produced in the mitochondrion diffuses down its concentration gradient into the cell cytoplasm, then across the cell membrane into the interstitial fluid ($P_{\text{CO}_2}$: cell $>$ interstitial). (2) From interstitial fluid, CO$_2$ diffuses into blood plasma ($P_{\text{CO}_2}$: interstitial $>$ blood). (3) In blood: $\sim$10\% remains dissolved in plasma; $\sim$20\% binds hemoglobin (amino groups); $\sim$70\% enters RBCs where carbonic anhydrase converts it to HCO$_3^-$ + H$^+$ (HCO$_3^-$ moves to plasma via chloride shift). (4) Blood reaches pulmonary capillaries where $P_{\text{CO}_2}$ in blood $>$ $P_{\text{CO}_2}$ in alveolar air. (5) Reactions reverse: HCO$_3^- \rightarrow$ CO$_2$; CO$_2$ detaches from Hb; dissolved CO$_2$ diffuses out. (6) CO$_2$ crosses the alveolar membrane into alveolar air and is exhaled. Driving force throughout: partial pressure gradients. (pp.\,50--51)
+
+\item (a) O$_2$ delivery \emph{increases}. The lower pH right-shifts the dissociation curve, meaning at any given tissue $P_{\text{O}_2}$, Hb releases \emph{more} O$_2$ (lower \% saturation). (b) The curve shifts \textbf{to the right}: at $P_{\text{O}_2} = 40$ mmHg, Hb saturation drops from $\sim$75\% (pH 7.4) to $\sim$58\% (pH 7.2). That extra 17\% per Hb molecule is released to the tissue. (c) This is \emph{beneficial} during exercise because active muscles are the ones producing the acid---the very tissues that most need O$_2$ are the ones that lower local pH, which triggers more O$_2$ release from Hb. It's an automatic, self-regulating feedback: higher demand $\rightarrow$ more byproducts $\rightarrow$ more O$_2$ delivered. (pp.\,43, 47--49)
+
+\item Hemoglobin is an \textbf{allosteric protein}: its O$_2$ affinity changes depending on the conformational state, which is set by the \emph{local environment}---no covalent modifications needed. In the \textbf{lungs}: high $P_{\text{O}_2}$ ($\sim$100 mmHg), low $P_{\text{CO}_2}$, pH 7.4, normal temperature $\rightarrow$ Hb adopts the \textbf{R (relaxed) state} with high O$_2$ affinity. Cooperativity amplifies loading: each O$_2$ bound increases affinity for the next. In the \textbf{tissues}: low $P_{\text{O}_2}$ ($\sim$20--40 mmHg), high $P_{\text{CO}_2}$, lower pH, higher temperature $\rightarrow$ CO$_2$ and H$^+$ bind allosteric sites on Hb, stabilizing the \textbf{T (tense) state} with low O$_2$ affinity $\rightarrow$ O$_2$ is released. The transition between R and T states is a conformational shift driven entirely by non-covalent ligand binding---the molecular basis of the Bohr effect. (pp.\,42--43, 47--48)
+
+\end{enumerate}
+
+\end{document}

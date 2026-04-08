@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhead[L]{CHEM 223 -- Cyclohexane Conformations}
+\fancyhead[R]{Spring 2026}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{RoyalBlue}}{\thesubsection}{1em}{}
+
+\newtcolorbox{keybox}[1][]{colback=blue!5!white, colframe=MidnightBlue, title=#1, breakable}
+\newtcolorbox{warnbox}[1][]{colback=red!5!white, colframe=RedOrange, title=#1, breakable}
+\newtcolorbox{tipbox}[1][]{colback=green!5!white, colframe=OliveGreen, title=#1, breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Cyclohexane Conformations Study Guide}\\[4pt]
+{\large Chapter 3, Pages 46--61 --- Spring 2026}\\[2pt]
+{\small All content derived from \emph{Chapter 3 Lecture Part 1 SP26}, pages 46--61.}
+\end{center}
+
+\bigskip\hrule\bigskip
+
+%=============================================================================
+\section{Cyclohexane: Chair Conformer (p.\,46)}
+%=============================================================================
+
+\subsection{Why the Chair?}
+
+Cyclohexane is a six-membered ring ($\text{C}_6\text{H}_{12}$). If the ring were forced to be flat (planar), every C--H bond on adjacent carbons would be \emph{eclipsed}, and the internal bond angles would be exactly $120^\circ$---larger than the ideal $109.5^\circ$ for $sp^3$ carbons. Both of these create strain.
+
+The \textbf{chair conformation} solves both problems simultaneously (p.\,46):
+\begin{itemize}[nosep]
+  \item \textbf{No angle strain}: each C--C--C angle is very close to $109.5^\circ$.
+  \item \textbf{No torsional strain}: every pair of adjacent C--H bonds is perfectly staggered.
+\end{itemize}
+
+\begin{tipbox}[Intuition: Why ``Chair''?]
+Imagine sitting in a lounge chair. The backrest goes \emph{up}, the footrest goes \emph{up}, and the seat sags \emph{down}. Cyclohexane puckers in exactly this pattern---three alternating carbons point up and three point down---so every bond can stagger. The chair is the ``happy place'' for a six-membered ring because \emph{every source of strain is minimized at once}. (p.\,46)
+\end{tipbox}
+
+\begin{center}
+\begin{tikzpicture}[thick, scale=1.1]
+  % Chair conformer skeleton
+  \coordinate (C1) at (0,0);
+  \coordinate (C2) at (1.2, 0.5);
+  \coordinate (C3) at (2.4, 0);
+  \coordinate (C4) at (2.4, -1.2);
+  \coordinate (C5) at (1.2, -1.7);
+  \coordinate (C6) at (0, -1.2);
+  \draw (C1)--(C2)--(C3)--(C4)--(C5)--(C6)--cycle;
+  % Labels
+  \node[above left] at (C1) {\footnotesize C1 (``footrest'')};
+  \node[above] at (C2) {\footnotesize C2};
+  \node[above right] at (C3) {\footnotesize C3};
+  \node[below right] at (C4) {\footnotesize C4 (``headrest'')};
+  \node[below] at (C5) {\footnotesize C5};
+  \node[below left] at (C6) {\footnotesize C6};
+  % Axial bonds (up/down)
+  \draw[blue] (C1)--($(C1)+(0,0.6)$);   % axial up
+  \draw[blue] (C2)--($(C2)+(0,-0.6)$);  % axial down
+  \draw[blue] (C3)--($(C3)+(0,0.6)$);   % axial up
+  \draw[blue] (C4)--($(C4)+(0,-0.6)$);  % axial down
+  \draw[blue] (C5)--($(C5)+(0,0.6)$);   % axial up
+  \draw[blue] (C6)--($(C6)+(0,-0.6)$);  % axial down
+  % Equatorial bonds
+  \draw[red] (C1)--($(C1)+(-0.5,-0.4)$);
+  \draw[red] (C2)--($(C2)+(0.5,0.4)$);
+  \draw[red] (C3)--($(C3)+(0.5,-0.4)$);
+  \draw[red] (C4)--($(C4)+(-0.5,0.4)$);  % corrected direction
+  \draw[red] (C5)--($(C5)+(-0.5,-0.4)$); % corrected
+  \draw[red] (C6)--($(C6)+(0.5,0.4)$);
+  % Legend
+  \node[blue] at (4.2, 0) {\footnotesize --- axial};
+  \node[red] at (4.2, -0.5) {\footnotesize --- equatorial};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Key Fact (p.\,46)]
+The chair conformation is the \textbf{most stable form} of cyclohexane because it eliminates \emph{both} angle strain and torsional strain.
+\end{keybox}
+
+%=============================================================================
+\section{Cyclohexane: Boat Conformer (p.\,47)}
+%=============================================================================
+
+\subsection{What Is the Boat?}
+
+If you ``fold'' one end of the chair upward (so both the headrest and footrest point the same way), you get the \textbf{boat conformation} (p.\,47).
+
+\begin{itemize}[nosep]
+  \item \textbf{No angle strain}: the C--C--C angles are still close to $109.5^\circ$.
+  \item \textbf{Has torsional strain}: several pairs of adjacent C--H bonds become eclipsed along the sides of the ``boat.'' (p.\,47)
+  \item \textbf{Flagpole interaction}: two hydrogen atoms at the ``bow'' and ``stern'' of the boat point directly at each other, creating steric repulsion. (p.\,47)
+\end{itemize}
+
+\begin{tipbox}[Intuition: Boat vs.\ Chair]
+Picture an actual rowboat. The two ends (bow and stern) curve upward. When you look down at the ``floor'' of the boat, atoms on opposite sides are eclipsed---like two people facing each other with their arms forced into the same space. The chair avoids this by staggering everything. That is why the chair is lower in energy. (p.\,47)
+\end{tipbox}
+
+\subsection{Twist-Boat (p.\,47)}
+
+The molecule can relieve some of the boat's eclipsing and flagpole strain by ``twisting'' slightly, producing the \textbf{twist-boat} conformation (p.\,47). The twist-boat is lower in energy than the pure boat but still higher than the chair.
+
+\begin{keybox}[Key Fact (p.\,47)]
+Cyclohexane molecules \textbf{readily interconvert} between chair, boat, and twist-boat conformations at room temperature. The chair dominates because it is the lowest-energy form.
+\end{keybox}
+
+%=============================================================================
+\section{Cyclohexane: Conformational Energy Diagram (p.\,48)}
+%=============================================================================
+
+The energy landscape of cyclohexane conformations looks like a double-valley diagram (p.\,48):
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.2, yscale=0.8]
+  % Energy axis
+  \draw[->] (0,0) -- (0,5) node[left]{\footnotesize Energy};
+  \draw[->] (0,0) -- (8,0) node[below]{\footnotesize Conformational change};
+  % Chair 1
+  \fill[green!20] (0.8,0.5) circle (0.15);
+  \node[below] at (0.8,0.35) {\footnotesize Chair 1};
+  % Half-chair / TS
+  \fill[red!20] (2.2,4.2) circle (0.15);
+  \node[above] at (2.2,4.35) {\footnotesize Half-chair};
+  % Twist-boat
+  \fill[orange!30] (3.5,2.5) circle (0.15);
+  \node[below] at (3.5,2.35) {\footnotesize Twist-boat};
+  % Boat (local max)
+  \fill[red!10] (4.5,3.0) circle (0.15);
+  \node[above] at (4.5,3.15) {\footnotesize Boat};
+  % Twist-boat
+  \fill[orange!30] (5.5,2.5) circle (0.15);
+  \node[below] at (5.5,2.35) {\footnotesize Twist-boat};
+  % Half-chair / TS
+  \fill[red!20] (6.5,4.2) circle (0.15);
+  \node[above] at (6.5,4.35) {\footnotesize Half-chair};
+  % Chair 2
+  \fill[green!20] (7.5,0.5) circle (0.15);
+  \node[below] at (7.5,0.35) {\footnotesize Chair 2};
+  % Curve
+  \draw[thick, blue!70!black]
+    (0.8,0.5) .. controls (1.5,4.5) .. (2.2,4.2)
+    .. controls (2.8,2.0) .. (3.5,2.5)
+    .. controls (4.0,3.2) .. (4.5,3.0)
+    .. controls (5.0,2.0) .. (5.5,2.5)
+    .. controls (6.0,4.5) .. (6.5,4.2)
+    .. controls (7.0,0.0) .. (7.5,0.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}[nosep]
+  \item The two \textbf{chairs} sit at the deepest energy minima (most stable).
+  \item The \textbf{half-chair} is the transition state (highest energy)---it is the barrier between chair and twist-boat.
+  \item The \textbf{twist-boat} is a shallow local minimum.
+  \item The \textbf{boat} is a small energy maximum (saddle point) between two twist-boats.
+\end{itemize}
+
+\begin{tipbox}[Intuition: Reading the Diagram (p.\,48)]
+Think of the diagram as a hiking trail between two valleys (Chair\,1 and Chair\,2). To get from one valley to the other, you must climb over a tall ridge (half-chair), drop into a plateau (twist-boat / boat region), then climb another ridge. Because the ridges are high, most molecules ``stay in the valley''---i.e., the chair conformation dominates at room temperature.
+\end{tipbox}
+
+%=============================================================================
+\section{Axial and Equatorial Positions (p.\,49)}
+%=============================================================================
+
+Every carbon in the chair conformation has exactly \textbf{two} bonds going to hydrogen (or substituents). These bonds occupy two distinct spatial orientations (p.\,49):
+
+\begin{keybox}[Axial vs.\ Equatorial (p.\,49)]
+\begin{tabular}{lp{9cm}}
+\toprule
+\textbf{Axial} & Six bonds that point straight \textbf{up or down}, \emph{parallel to the vertical axis} of the ring. They alternate: up on one carbon, down on the next, up, down\ldots \\[4pt]
+\textbf{Equatorial} & Six bonds that point roughly \textbf{outward} from the ring, along the ``equator.'' They fan out at an angle, roughly in the plane of the ring. \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\begin{tipbox}[Intuition: Earth Analogy]
+Think of cyclohexane as a tiny planet:
+\begin{itemize}[nosep]
+  \item \textbf{Axial} bonds are like \emph{flag poles} sticking straight up from the North and South poles---they point along the planet's axis.
+  \item \textbf{Equatorial} bonds radiate outward like cities along the \emph{equator}.
+\end{itemize}
+This is exactly where the names come from. (p.\,49)
+\end{tipbox}
+
+\subsection{Alternation Pattern}
+
+On the chair, the six carbons alternate between ``up'' and ``down'' positions. The rule is:
+\begin{itemize}[nosep]
+  \item If a carbon is an ``up'' carbon, its \textbf{axial} bond points \textbf{up} and its equatorial bond points roughly outward-and-down.
+  \item If a carbon is a ``down'' carbon, its \textbf{axial} bond points \textbf{down} and its equatorial bond points roughly outward-and-up.
+\end{itemize}
+
+This alternation is critical for drawing and for understanding the chair flip.
+
+%=============================================================================
+\section{Drawing Chair Conformers (p.\,50)}
+%=============================================================================
+
+\subsection{Step-by-Step Drawing Method (p.\,50)}
+
+\begin{keybox}[How to Draw a Chair (p.\,50)]
+\begin{enumerate}[nosep]
+  \item \textbf{Draw the two middle parallel lines} (slightly offset)---these form the ``seat'' of the chair.
+  \item \textbf{Add the headrest}: draw a V going \emph{up} from the right end.
+  \item \textbf{Add the footrest}: draw an inverted V going \emph{down} from the left end.
+  \item You now have the six-carbon chair skeleton.
+\end{enumerate}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[thick, scale=1.3]
+  % Step-by-step chair drawing
+  % Middle lines
+  \draw (1,0) -- (2, 0.4);
+  \draw (2, 0.4) -- (3, 0);
+  % Headrest (up-right)
+  \draw (3,0) -- (3.5, 0.9);
+  % Footrest (down-left)
+  \draw (1,0) -- (0.5, -0.9);
+  % Close the ring
+  \draw (0.5, -0.9) -- (1.5, -0.9);
+  \draw (1.5, -0.9) -- (2, -0.4);  % connect to middle differently
+  % Better: standard chair
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[thick, scale=1.0]
+  % Standard chair skeleton
+  \coordinate (A) at (0, 0);       % left-down (footrest)
+  \coordinate (B) at (0.8, 0.5);   % left-middle
+  \coordinate (C) at (2.0, 0.5);   % right-middle
+  \coordinate (D) at (2.8, 0);     % right corner
+  \coordinate (E) at (2.0, -0.5);  % right-bottom
+  \coordinate (F) at (0.8, -0.5);  % left-bottom
+  % Draw ring
+  \draw (A)--(B)--(C)--(D);
+  \draw (D)--(E)--(F)--(A);
+  % Labels
+  \node[left] at (A) {\footnotesize footrest};
+  \node[right] at (D) {\footnotesize headrest};
+  \node[above] at (1.4,0.5) {\footnotesize seat};
+\end{tikzpicture}
+\end{center}
+
+\subsection{The Chair Flip (Ring Flip) (p.\,50)}
+
+\begin{warnbox}[Critical Concept: The Chair Flip (p.\,50)]
+The chair can ``flip'' to a second chair conformation:
+\begin{itemize}[nosep]
+  \item The \textbf{headrest flips down} (becomes the new footrest).
+  \item The \textbf{footrest flips up} (becomes the new headrest).
+  \item \textbf{Every axial bond becomes equatorial}, and \textbf{every equatorial bond becomes axial}.
+\end{itemize}
+This is \emph{not} a bond-breaking process---it is a conformational change that happens rapidly at room temperature.
+\end{warnbox}
+
+\begin{tipbox}[Intuition: The Flip]
+Imagine grabbing the top of the chair (headrest) and pushing it down while pulling the bottom (footrest) up. The whole ring inverts. A substituent that was pointing straight up (axial) now finds itself pointing outward (equatorial), and vice versa. This single idea is the engine behind all of cyclohexane conformational analysis. (p.\,50)
+\end{tipbox}
+
+%=============================================================================
+\section{Monosubstituted Cyclohexane (pp.\,51--54)}
+%=============================================================================
+
+\subsection{Two Conformations at Equilibrium (p.\,51)}
+
+When a substituent (e.g., $\text{CH}_3$) replaces one hydrogen on cyclohexane, there are two chair conformations in equilibrium (p.\,51):
+
+\begin{enumerate}[nosep]
+  \item Substituent in the \textbf{axial} position.
+  \item Substituent in the \textbf{equatorial} position.
+\end{enumerate}
+
+Both exist at room temperature, but \textbf{equatorial is more stable} and therefore the \textbf{predominant form} (p.\,51).
+
+\subsection{Why Axial Is Less Stable: 1,3-Diaxial Interactions (p.\,52)}
+
+\begin{keybox}[1,3-Diaxial Interaction (p.\,52)]
+When a substituent is \textbf{axial}, it is \textbf{gauche} to the ring carbons two positions away (C-3 and C-5). This places the substituent \emph{close in space} to the axial hydrogens on those carbons, causing steric repulsion.
+
+\medskip
+Specifically for axial $\text{CH}_3$ (p.\,52):
+\begin{itemize}[nosep]
+  \item Looking down the C1--C2 bond: $\text{CH}_3$ is gauche to C3.
+  \item Looking down the C1--C6 bond: $\text{CH}_3$ is gauche to C5.
+  \item These are called \textbf{1,3-diaxial interactions} and they add strain to the ring.
+\end{itemize}
+\end{keybox}
+
+\begin{tipbox}[Intuition: The Crowded Elevator]
+Imagine three people standing in a narrow elevator (the axial corridor). When a bulky substituent is axial, it is forced right next to two axial hydrogens on C-3 and C-5---like being squeezed between two people. In the equatorial position, the substituent sticks \emph{outward}, away from the crowd, so there is no squeeze. That is why equatorial wins. (p.\,52)
+\end{tipbox}
+
+\subsection{Why Equatorial Is More Stable: Anti Relationships (p.\,53)}
+
+\begin{itemize}[nosep]
+  \item When $\text{CH}_3$ is \textbf{equatorial}, it is \textbf{anti} to both C-3 and C-5 (p.\,53).
+  \item Anti $=$ $180^\circ$ dihedral angle $=$ maximum separation $=$ minimum steric strain.
+  \item \textbf{Rule}: the larger the substituent, the more strongly it prefers the equatorial position (p.\,53).
+\end{itemize}
+
+\begin{tipbox}[Connecting to Newman Projections]
+If you mentally sight down the C1--C2 bond of cyclohexane and draw a Newman projection, you will see that an axial substituent on C1 is \emph{gauche} (60$^\circ$) to the ring, and an equatorial substituent is \emph{anti} (180$^\circ$). This is the exact same gauche/anti energy argument from butane conformational analysis---just applied to a ring. (pp.\,52--53)
+\end{tipbox}
+
+\subsection{Energy Summary for Methylcyclohexane (p.\,54)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+Conformer & Position of $\text{CH}_3$ & Relative Energy \\
+\midrule
+Equatorial chair & Equatorial & \textbf{Lower} (more stable, predominant) \\
+Axial chair & Axial & Higher (1,3-diaxial strain) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The equilibrium favors the equatorial conformer. The energy difference for a methyl group is approximately 7.6\,kJ/mol, meaning about 95\% of molecules are in the equatorial form at room temperature.
+
+%=============================================================================
+\section{Very Bulky Groups (pp.\,59--60)}
+%=============================================================================
+
+\subsection{The \emph{tert}-Butyl Group Lock (p.\,59)}
+
+\begin{warnbox}[High-Yield: \emph{tert}-Butyl = Conformational Lock (p.\,59)]
+The \emph{tert}-butyl group $\bigl(\text{C}(\text{CH}_3)_3\bigr)$ is so bulky that placing it axial causes \textbf{extreme} 1,3-diaxial strain. In practice:
+\begin{itemize}[nosep]
+  \item The \emph{tert}-butyl group is \textbf{always equatorial}.
+  \item It effectively ``locks'' the ring into one chair conformation.
+  \item Place it equatorial \textbf{before} considering any other substituent. (p.\,59)
+\end{itemize}
+\end{warnbox}
+
+\begin{tipbox}[Intuition]
+Think of the \emph{tert}-butyl group as a bowling ball strapped to the ring. It is so heavy (bulky) that it always hangs \emph{outward} (equatorial). The ring cannot flip because forcing the bowling ball axial would be energetically catastrophic. (p.\,59)
+\end{tipbox}
+
+\subsection{Two Bulky Groups and the Twist-Boat (p.\,60)}
+
+If \emph{two} very bulky groups are both present on the ring, it may be impossible to place both equatorial in a chair conformation. In such cases, the molecule may adopt a \textbf{twist-boat} conformation to let both bulky groups avoid axial positions (p.\,60).
+
+\begin{keybox}[Key Insight (p.\,60)]
+The twist-boat is normally disfavored, but when the strain of forcing a bulky group axial in a chair exceeds the inherent cost of the twist-boat, the twist-boat becomes the preferred conformer. Energy always wins.
+\end{keybox}
+
+%=============================================================================
+\section{Disubstituted Cyclohexane (pp.\,56--58)}
+%=============================================================================
+
+\subsection{Cis and Trans on a Ring (pp.\,56--57)}
+
+For 1,3-dimethylcyclohexane (p.\,56--57):
+
+\begin{keybox}[Cis vs.\ Trans Disubstituted Cyclohexane]
+\textbf{Cis-1,3-dimethylcyclohexane} (p.\,56): both $\text{CH}_3$ groups on the \emph{same side} of the ring.
+\begin{itemize}[nosep]
+  \item \textbf{Option A}: both axial $\Rightarrow$ significant 1,3-diaxial strain.
+  \item \textbf{Option B}: both equatorial $\Rightarrow$ \textbf{most stable conformer}.
+\end{itemize}
+
+\medskip
+\textbf{Trans-1,3-dimethylcyclohexane} (p.\,57): $\text{CH}_3$ groups on \emph{opposite sides} of the ring.
+\begin{itemize}[nosep]
+  \item One $\text{CH}_3$ axial, one $\text{CH}_3$ equatorial $\Rightarrow$ the two chair conformers are equivalent in energy.
+\end{itemize}
+\end{keybox}
+
+\textbf{Stability ranking} (p.\,57):
+\[
+  \text{Cis (both equatorial)} > \text{Trans (one ax, one eq)} > \text{Cis (both axial)}
+\]
+
+\begin{warnbox}[Cis and Trans Cannot Interconvert (p.\,57)]
+A chair flip interconverts axial and equatorial positions within the \emph{same} stereoisomer. It does \textbf{not} convert cis into trans (or vice versa)---that would require breaking and re-forming bonds.
+\end{warnbox}
+
+\subsection{Effect of Substituent Size (p.\,58)}
+
+\begin{itemize}[nosep]
+  \item The larger the substituent, the greater the energy penalty for being axial (p.\,58).
+  \item When both groups \emph{cannot} be equatorial (e.g., trans-1,3 forces one axial), the most stable conformation places the \textbf{larger group equatorial} and the \textbf{smaller group axial} (p.\,58).
+\end{itemize}
+
+\begin{tipbox}[Intuition: The Priority Rule]
+If you must choose which group suffers the axial penalty, make the \emph{smaller} group take the hit. A methyl group being axial is uncomfortable; a \emph{tert}-butyl group being axial is unbearable. Always exile the smallest group to axial when forced. (p.\,58)
+\end{tipbox}
+
+%=============================================================================
+\section{Objectives (pp.\,55, 61)}
+%=============================================================================
+
+After mastering this material you should be able to (pp.\,55, 61):
+\begin{enumerate}[nosep]
+  \item Draw both chair conformations of cyclohexane.
+  \item Correctly place axial and equatorial bonds on each chair.
+  \item Perform a chair flip and track how every substituent changes position.
+  \item Identify 1,3-diaxial interactions and explain why they destabilize axial substituents.
+  \item Predict which chair conformer of a monosubstituted cyclohexane is more stable.
+  \item For disubstituted cyclohexanes, determine the most stable conformer considering both cis/trans relationships and substituent size.
+  \item Explain why very bulky groups (e.g., \emph{tert}-butyl) lock the ring.
+  \item Recognize when a twist-boat may be preferred over a chair.
+\end{enumerate}
+
+\newpage
+%=============================================================================
+\section{Conceptual Quiz Questions}
+%=============================================================================
+
+\begin{enumerate}
+
+%--- Q1 ---
+\item \textbf{Chair vs.\ Boat.}
+Explain in your own words why the chair conformation of cyclohexane is more stable than the boat conformation. Your answer should address \emph{two} distinct sources of strain.
+
+%--- Q2 ---
+\item \textbf{Axial $\to$ Equatorial.}
+When a chair ``flips,'' every axial bond becomes equatorial and vice versa. Does the flip break any bonds? Does it change whether a molecule is cis or trans? Explain.
+
+%--- Q3 ---
+\item \textbf{1,3-Diaxial Interactions.}
+A student claims: ``An axial methyl group is destabilized because it is \emph{eclipsed} with adjacent hydrogens.'' Is this correct? If not, what is the precise source of strain?
+
+%--- Q4 ---
+\item \textbf{Newman Connection.}
+If you sight down the C1--C2 bond of methylcyclohexane with $\text{CH}_3$ on C1:
+\begin{enumerate}[label=(\alph*), nosep]
+  \item What is the dihedral angle between $\text{CH}_3$ and C3 when $\text{CH}_3$ is axial?
+  \item What is it when $\text{CH}_3$ is equatorial?
+  \item Which of these corresponds to the lowest-energy arrangement in butane?
+\end{enumerate}
+
+%--- Q5 ---
+\item \textbf{Size Matters.}
+Two monosubstituted cyclohexanes are compared at equilibrium: one with a methyl group, one with a \emph{tert}-butyl group. Which has a \emph{larger} percentage of molecules in the equatorial conformer? Why?
+
+%--- Q6 ---
+\item \textbf{Disubstituted Challenge.}
+Consider trans-1,4-dimethylcyclohexane. Draw both chair conformers. In each, label which methyl group is axial and which is equatorial. Are the two chair conformers equal in energy? Explain.
+
+%--- Q7 ---
+\item \textbf{Cis-1,3 Reasoning.}
+For cis-1,3-dimethylcyclohexane, one chair has both methyl groups equatorial, and the other has both axial. Without looking at numbers, which is more stable and \emph{why}? Could you have predicted this from the butane energy diagram?
+
+%--- Q8 ---
+\item \textbf{Two Bulky Groups.}
+A compound has two \emph{tert}-butyl groups placed at positions that force one axial in any chair conformation. What conformational ``escape route'' does the molecule have? Why is this route normally disfavored?
+
+%--- Q9 ---
+\item \textbf{Predict the Energy Profile.}
+Sketch (or describe in words) the energy diagram for the conformational interconversion of cyclohexane. Label all stationary points (minima and maxima) and rank them in order of energy.
+
+%--- Q10 ---
+\item \textbf{True or False with Justification.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item A chair flip converts a cis-disubstituted cyclohexane into its trans isomer.
+  \item The boat conformation has no angle strain but does have torsional strain.
+  \item If a substituent is equatorial, it is gauche to the ring carbons two positions away.
+  \item The twist-boat is always less stable than any chair conformation.
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+%=============================================================================
+\section{Answer Key}
+%=============================================================================
+
+\begin{enumerate}
+
+%--- A1 ---
+\item \textbf{Chair vs.\ Boat.}
+The boat has (1) \textbf{torsional strain} because bonds along the ``sides'' of the boat are eclipsed, and (2) \textbf{steric strain} (flagpole interaction) because the two ``flagpole'' hydrogens at the bow and stern point directly at each other. The chair eliminates both: all bonds are perfectly staggered and no atoms are forced into close contact. (p.\,47)
+
+%--- A2 ---
+\item \textbf{Axial $\to$ Equatorial.}
+No bonds are broken---the flip is purely a conformational change. Because cis/trans relationships depend on which \emph{face} of the ring a substituent is on (a bonding arrangement), a chair flip cannot convert cis to trans. A chair flip only interconverts axial and equatorial positions of the \emph{same} stereoisomer. (pp.\,50, 57)
+
+%--- A3 ---
+\item \textbf{1,3-Diaxial Interactions.}
+The student is incorrect. In the chair, adjacent bonds are \emph{staggered}, not eclipsed. The strain comes from \textbf{gauche interactions} (1,3-diaxial interactions): the axial $\text{CH}_3$ is only $60^\circ$ away from the axial hydrogens on C-3 and C-5, placing them uncomfortably close. This is steric (van der Waals) strain, not torsional strain. (p.\,52)
+
+%--- A4 ---
+\item \textbf{Newman Connection.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item Axial $\text{CH}_3$: dihedral angle $\approx 60^\circ$ (gauche to C3).
+  \item Equatorial $\text{CH}_3$: dihedral angle $\approx 180^\circ$ (anti to C3).
+  \item The anti arrangement ($180^\circ$) is the lowest-energy conformation in butane. This is why equatorial is preferred---it gives anti relationships. (pp.\,52--53)
+\end{enumerate}
+
+%--- A5 ---
+\item \textbf{Size Matters.}
+The \emph{tert}-butyl group has a much larger percentage in the equatorial conformer (effectively 100\%). Its 1,3-diaxial interactions when axial are so severe that the equilibrium is almost completely shifted to equatorial. The methyl group also prefers equatorial, but the energy difference is smaller, so a measurable fraction remains axial. The bigger the group, the greater the axial penalty. (pp.\,53, 59)
+
+%--- A6 ---
+\item \textbf{Disubstituted Challenge.}
+In trans-1,4-dimethylcyclohexane, the two $\text{CH}_3$ groups are on opposite faces. In one chair, C1-$\text{CH}_3$ is equatorial and C4-$\text{CH}_3$ is equatorial (both equatorial). In the flipped chair, both become axial. These two chairs are \textbf{not} equal: the diequatorial chair is far more stable. (This follows the same logic as cis-1,3---the diequatorial form always wins.)
+
+%--- A7 ---
+\item \textbf{Cis-1,3 Reasoning.}
+The diequatorial chair is more stable because equatorial substituents are anti to the ring carbons two positions away, avoiding 1,3-diaxial strain. The diaxial chair forces both methyl groups into gauche interactions with each other \emph{and} with axial hydrogens. Yes, this is predictable from butane: anti $<$ gauche in energy, so two anti relationships (equatorial) beat two gauche (axial). (pp.\,52--53, 56)
+
+%--- A8 ---
+\item \textbf{Two Bulky Groups.}
+The molecule can adopt a \textbf{twist-boat} conformation, which allows both bulky groups to avoid true axial positions. The twist-boat is normally disfavored because it has inherent torsional strain and flagpole-like interactions, making it higher in energy than a chair. However, when the 1,3-diaxial strain of forcing a \emph{tert}-butyl group axial exceeds the twist-boat's penalty, the twist-boat wins. (p.\,60)
+
+%--- A9 ---
+\item \textbf{Energy Profile.}
+From lowest to highest energy (p.\,48):
+\[
+  \underbrace{\text{Chair}}_{\text{global min}} < \underbrace{\text{Twist-boat}}_{\text{local min}} < \underbrace{\text{Boat}}_{\text{local max}} < \underbrace{\text{Half-chair}}_{\text{global max (TS)}}
+\]
+The profile looks like two deep valleys (chairs) connected by a high-altitude plateau region (twist-boat/boat) with the highest peaks being the half-chair transition states.
+
+%--- A10 ---
+\item \textbf{True or False.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item \textbf{False.} A chair flip interconverts axial/equatorial positions of the same isomer. Cis/trans requires bond breaking. (p.\,57)
+  \item \textbf{True.} The boat maintains near-$109.5^\circ$ angles (no angle strain) but has eclipsed bonds along its sides (torsional strain) and flagpole interactions (steric strain). (p.\,47)
+  \item \textbf{False.} An \emph{equatorial} substituent is \emph{anti} to C-3 and C-5. It is an \emph{axial} substituent that is gauche to those positions. (pp.\,52--53)
+  \item \textbf{False.} While normally less stable than either chair, a twist-boat can become the preferred conformer when very bulky substituents make both chairs too strained. (p.\,60)
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,838 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, calc}
+
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhead[L]{BIOL 216 -- The Brain and Nervous System}
+\fancyhead[R]{Spring 2026}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{RoyalBlue}}{\thesubsection}{1em}{}
+
+\newtcolorbox{keybox}[1][]{colback=blue!5!white, colframe=MidnightBlue, title=#1, breakable}
+\newtcolorbox{warnbox}[1][]{colback=red!5!white, colframe=RedOrange, title=#1, breakable}
+\newtcolorbox{tipbox}[1][]{colback=green!5!white, colframe=OliveGreen, title=#1, breakable}
+\newtcolorbox{humorbox}[1][]{colback=violet!5!white, colframe=Plum, title=#1, breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Topic 6: The Brain and Nervous System}\\[4pt]
+{\large BIOL 216, Pages 1--63 --- Spring 2026}\\[2pt]
+{\small All content derived from \emph{Biol 216 Topic 6\_Brain and Nervous System (3)}, pages 1--63.}
+\end{center}
+
+\bigskip\hrule\bigskip
+
+%=============================================================================
+% PART 1: KEY BRAIN REGIONS
+%=============================================================================
+
+\begin{center}
+{\Large\bfseries\color{MidnightBlue} Part 1: Key Brain Regions (pp.\,1--35)}
+\end{center}
+
+\bigskip
+
+%=============================================================================
+\section{Evolution of the Nervous System (pp.\,3--5)}
+%=============================================================================
+
+The nervous system didn't appear fully formed. It evolved under strong natural selection pressure for ever-more refined sensory processing and motor coordination (p.\,3).
+
+\begin{keybox}[Evolutionary Trends (pp.\,3--5)]
+\begin{enumerate}[nosep]
+  \item \textbf{Nerve nets}: loose mesh of neurons in radially symmetrical animals (e.g., jellyfish). No central control (p.\,4).
+  \item \textbf{Nerve cords}: bundled nerves extending from central ganglia to the body (p.\,4).
+  \item \textbf{Ganglia}: functional clusters of neurons (p.\,4).
+  \item \textbf{Cephalization}: the development of an anterior head where sensory organs and nervous tissue concentrate (p.\,3).
+  \item \textbf{Bilateral symmetry}: body parts mirror each other across the midline, enabling paired nerves that link brain lobes to specific muscles and receptors. This allows coordinated, rapid movement for hunting and escaping predators (p.\,5).
+\end{enumerate}
+\end{keybox}
+
+\begin{tipbox}[Intuition: Why Bilateral Symmetry? (p.\,5)]
+Imagine trying to run from a predator with a radially symmetrical nervous system --- signals go \emph{everywhere} equally. Bilateral symmetry means your left leg knows what your right leg is doing. You can turn, dodge, and sprint in a coordinated way. Evolution didn't just build a brain; it first built a body plan that could \emph{use} one. (p.\,5)
+\end{tipbox}
+
+\begin{humorbox}[The Jellyfish Had It Easy]
+Jellyfish had nerve nets: every neuron connected to every other neuron, no hierarchy, no boss. The cellular equivalent of a flat organizational structure. It worked great --- until something needed to actually \emph{think}. (pp.\,3--4)
+\end{humorbox}
+
+%=============================================================================
+\section{Brain Key Features (pp.\,8--15)}
+%=============================================================================
+
+The brain has three critical structural features that support and protect it (p.\,8):
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=3.2cm, minimum height=1cm, align=center, font=\small},
+  >=Stealth
+]
+  \node[box, fill=blue!10, font=\small\bfseries] (brain) at (5,2.5) {Brain Key\\Features};
+  \node[box, fill=green!10] (bbb) at (0,0) {Blood-Brain\\Barrier};
+  \node[box, fill=orange!10] (men) at (5,0) {Meninges};
+  \node[box, fill=violet!10] (vent) at (10,0) {Ventricular\\System};
+  \draw[->] (brain) -- (bbb);
+  \draw[->] (brain) -- (men);
+  \draw[->] (brain) -- (vent);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Blood-Brain Barrier (BBB) (pp.\,9--10)}
+
+\begin{keybox}[Blood-Brain Barrier (pp.\,9--10)]
+A separation of circulating blood from cerebrospinal fluid (CSF):
+\begin{itemize}[nosep]
+  \item \textbf{Tight junctions} around capillary endothelial cells --- these do not exist in normal circulation (p.\,9).
+  \item \textbf{Restricts} diffusion of bacteria, large molecules, and hydrophilic molecules into the CSF (p.\,9).
+  \item \textbf{Allows} diffusion of small hydrophobic molecules: O$_2$, CO$_2$, hormones (p.\,9).
+  \item \textbf{Active transport}: specific proteins transport metabolic products like glucose across the barrier (p.\,9).
+\end{itemize}
+\end{keybox}
+
+\begin{tipbox}[Intuition: The VIP Lounge (p.\,9)]
+The blood-brain barrier is like a nightclub bouncer. Small, well-known molecules (O$_2$, CO$_2$, lipid-soluble hormones) are on the guest list --- they walk right in. Glucose gets escorted in by a personal bodyguard (active transport). Bacteria and large proteins? Not on the list, not getting in. The brain is the most exclusive venue in the body. (p.\,9)
+\end{tipbox}
+
+\subsection{Cerebrospinal Fluid (CSF) (pp.\,11--12)}
+
+\begin{keybox}[CSF (pp.\,11--12)]
+\begin{itemize}[nosep]
+  \item \textbf{Clear, colorless fluid} produced by the \textbf{choroid plexus} (ependymal cells) (p.\,11).
+  \item Found in the brain and spinal cord; occupies the subarachnoid space and ventricular system (p.\,11).
+  \item \textbf{Functions} (p.\,12):
+  \begin{enumerate}[nosep]
+    \item Cushions the brain against the cranium (shock absorption).
+    \item Provides buoyancy --- brain floats in neutral buoyancy, preventing it from resting on the cranial floor (which would crush nervous tissue).
+    \item Circulates nutrients, filters chemicals from blood, removes waste.
+    \item Provides chemical balance and stability.
+  \end{enumerate}
+\end{itemize}
+\end{keybox}
+
+\begin{humorbox}[Your Brain Floats (p.\,12)]
+Your brain weighs about 1.4\,kg. Without CSF, it would sag onto the floor of your skull like a sad pudding. CSF provides buoyancy so it \emph{floats}, reducing its effective weight to about 25\,g. Your brain is basically a jellyfish living inside your head. The irony is not lost on evolution. (p.\,12)
+\end{humorbox}
+
+\subsection{Meninges (p.\,13)}
+
+Three layers of connective tissue (membranes) covering the brain and spinal cord. Mnemonic: \textbf{PAD} (p.\,13):
+
+\begin{keybox}[The Meninges --- PAD (p.\,13)]
+\begin{enumerate}[nosep]
+  \item \textbf{Pia mater} --- innermost layer, directly on the brain surface.
+  \item \textbf{Arachnoid mater} --- middle layer (CSF circulates in the subarachnoid space between pia and arachnoid).
+  \item \textbf{Dura mater} --- outermost, toughest layer (``dura'' = hard).
+\end{enumerate}
+
+\medskip
+\textbf{Functions}: structural support for blood vessels; serve as a ``pad'' between brain and skull (p.\,13).
+\end{keybox}
+
+\begin{warnbox}[PAD = Pia, Arachnoid, Dura (Inside Out) (p.\,13)]
+The meninges go from innermost to outermost: \textbf{P}ia $\to$ \textbf{A}rachnoid $\to$ \textbf{D}ura. If you remember ``PAD,'' you'll remember the order from brain surface outward. The brain literally has a \textbf{pad} between it and the skull. (p.\,13)
+\end{warnbox}
+
+\subsection{Ventricular System (pp.\,14--15)}
+
+\begin{itemize}[nosep]
+  \item \textbf{Four ventricles}: two lateral ventricles, the third ventricle, and the fourth ventricle (p.\,14).
+  \item Cavities in the brain filled with CSF (p.\,14).
+  \item Function: production and circulation of CSF throughout the brain and spinal cord.
+\end{itemize}
+
+%=============================================================================
+\section{Brain Anatomy: Major Structures (pp.\,16--34)}
+%=============================================================================
+
+\subsection{Forebrain and the Cerebrum (p.\,17)}
+
+The forebrain gives rise to two major divisions (p.\,17):
+\begin{itemize}[nosep]
+  \item \textbf{Telencephalon} $\to$ the cerebrum (left and right hemispheres).
+  \item \textbf{Diencephalon} $\to$ the thalamus and hypothalamus.
+\end{itemize}
+
+\subsection{Cerebral Hemispheres and Lateralization (pp.\,18--19)}
+
+\begin{keybox}[Cerebral Hemispheres (pp.\,18--19)]
+\begin{itemize}[nosep]
+  \item \textbf{Contralateral control}: left hemisphere controls the right side of the body and vice versa (p.\,18).
+  \item Connected by the \textbf{corpus callosum} --- thick axon bundles that enable information exchange (p.\,18).
+  \item \textbf{Lateralization}: functional specialization of each hemisphere (p.\,19):
+\end{itemize}
+
+\medskip
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+\toprule
+& \textbf{Left Hemisphere} & \textbf{Right Hemisphere} \\
+\midrule
+Focus & Details (recognizing a face in a crowd) & Broad background (relative position of objects in space) \\
+Specialties & Spoken/written language, abstract reasoning, math & Intuitive thinking, conceptualization, music, art \\
+Key areas & Wernicke's and Broca's areas & --- \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\begin{humorbox}[Left Brain vs.\ Right Brain (p.\,19)]
+Pop psychology loves to say ``I'm a left-brain person'' or ``I'm right-brained.'' The reality: your hemispheres are married. They share \emph{everything} via the corpus callosum. The lateralization is real but subtle --- it's less ``two different people'' and more ``two slightly different approaches to the same group project.'' (pp.\,18--19)
+\end{humorbox}
+
+\subsection{Cerebral Cortex (pp.\,20--21)}
+
+\begin{keybox}[Cerebral Cortex (pp.\,20--21)]
+\begin{itemize}[nosep]
+  \item \textbf{Outermost layer of grey matter}: 6 layers of neurons, 2--4\,mm thick, covering a core of white matter (p.\,20).
+  \item \textbf{Grey matter} = neuron cell bodies and dendrites. \textbf{White matter} = axons (many myelinated) (p.\,20).
+  \item \textbf{Convoluted} (folded) to increase surface area (p.\,20).
+  \item Regulates \textbf{cognitive functions}: thinking, learning, speaking, remembering, decision-making (p.\,21).
+  \item Three functional areas (p.\,21):
+  \begin{enumerate}[nosep]
+    \item \textbf{Primary somatosensory area}: receives and integrates sensory info.
+    \item \textbf{Primary motor area}: planning, control, and execution of voluntary movements.
+    \item \textbf{Association areas}: integrate sensory info, formulate responses, relay to motor cortex (e.g., Broca's, Wernicke's).
+  \end{enumerate}
+\end{itemize}
+\end{keybox}
+
+\subsection{Lobes of the Cerebrum (pp.\,22--23)}
+
+\begin{keybox}[Four Lobes (pp.\,22--23)]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lp{8cm}}
+\toprule
+\textbf{Lobe} & \textbf{Major Functions} \\
+\midrule
+Frontal & ``Executive function'': thinking, organizing, planning, problem solving, memory, attention, movement (p.\,22) \\
+Temporal & Smell, sound, formation and storage of memories (p.\,22) \\
+Parietal & Perception and integration of sensory stimuli (p.\,23) \\
+Occipital & Vision (p.\,23) \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+  % Brain outline (simplified lateral view)
+  \draw[thick, rounded corners=20pt] (0,1) -- (1.5,3) -- (4,3.5) -- (7,3) -- (9,2) -- (9,0.5) -- (7,-0.5) -- (4,-0.5) -- (1,0) -- cycle;
+
+  % Dividing lines (approximate sulci)
+  \draw[thick, dashed, gray] (4.5,3.3) -- (4.5,0.8);    % central sulcus
+  \draw[thick, dashed, gray] (3,1.8) -- (7,1.8);        % lateral sulcus (approx)
+  \draw[thick, dashed, gray] (7.5,3) -- (7.5,-0.2);     % parieto-occipital
+
+  % Labels
+  \node[font=\small\bfseries, MidnightBlue] at (2.5,2.5) {Frontal};
+  \node[font=\small\bfseries, OliveGreen] at (5.8,2.8) {Parietal};
+  \node[font=\small\bfseries, RedOrange] at (8.3,2) {Occipital};
+  \node[font=\small\bfseries, Plum] at (5,0.8) {Temporal};
+
+  % Function annotations
+  \node[font=\tiny, align=center] at (2.5,1.8) {Executive\\function};
+  \node[font=\tiny, align=center] at (5.8,2.2) {Sensory\\integration};
+  \node[font=\tiny] at (8.3,1.2) {Vision};
+  \node[font=\tiny, align=center] at (5,0.2) {Smell, sound,\\memory};
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Intuition: Lobe Jobs (pp.\,22--23)]
+The frontal lobe is the CEO (planning, decisions, executive function). The parietal lobe is the sensory coordinator (``what am I touching?''). The temporal lobe is the archivist (memory, sound, smell). The occipital lobe is the camera operator (vision). Each has a role; damage to one disrupts its specialty while leaving the others mostly intact. (pp.\,22--23)
+\end{tipbox}
+
+\subsection{Cerebellum (p.\,24)}
+
+\begin{keybox}[Cerebellum (p.\,24)]
+\begin{itemize}[nosep]
+  \item \textbf{Coordinates and refines body movements} by information integration and comparison.
+  \item Receives sensory input from: muscle/joint receptors, inner ear (balance), touch, vision, hearing (p.\,24).
+  \item Compares sensory input with cerebral commands for voluntary movement.
+  \item Yields information about body position and direction of limb/trunk movement (p.\,24).
+\end{itemize}
+\end{keybox}
+
+\begin{humorbox}[The Cerebellum Is Your Autocorrect (p.\,24)]
+You tell your arm to pick up a coffee cup (cerebrum). The cerebellum checks the actual trajectory in real time --- ``a little to the left, slow down, don't crush it'' --- and makes micro-adjustments. Without it, you'd reach for coffee and accidentally slap it off the table. The cerebellum is the autocorrect your motor system actually needs. (p.\,24)
+\end{humorbox}
+
+\subsection{Brain Stem (pp.\,25--28)}
+
+\begin{keybox}[Brain Stem (pp.\,25--28)]
+Comprised of three structures: \textbf{medulla}, \textbf{pons}, and \textbf{midbrain}. Connects forebrain to spinal cord (p.\,25).
+
+\medskip
+\textbf{Vital functions} (p.\,25):
+\begin{itemize}[nosep]
+  \item Heart and respiration rate
+  \item Blood pressure, blood vessel dilation
+  \item Digestive system reflexes (vomiting)
+\end{itemize}
+
+\textbf{Midbrain} (p.\,26):
+\begin{itemize}[nosep]
+  \item Smallest brain region; relay station for auditory and visual info.
+  \item Contains the \textbf{Ventral Tegmental Area (VTA)}: dopamine and serotonin neurons; involved in pleasure/reward pathway.
+  \item \textbf{Substantia nigra}: dopamine-producing neurons controlling body movement. Degeneration $\to$ Parkinson's disease.
+\end{itemize}
+\end{keybox}
+
+\subsection{Reticular Formation (pp.\,27--28)}
+
+\begin{keybox}[Reticular Formation (pp.\,27--28)]
+A network of neurons in the brain stem connecting thalamus to spinal cord; more than 100 small neural networks (p.\,27).
+
+\medskip
+\textbf{Two divisions}:
+\begin{itemize}[nosep]
+  \item \textbf{Ascending (activating)}: sends stimulatory signals to the thalamus $\to$ activates cerebral cortex. Produces different levels of alertness/consciousness. Filters irrelevant stimuli. \emph{Abnormalities can result in coma} (p.\,27).
+  \item \textbf{Descending}: receives information from hypothalamus; connects with spinal cord interneurons that control skeletal muscle contraction (p.\,28).
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[HIGH-YIELD: Reticular Formation and Consciousness (p.\,27)]
+The ascending reticular formation is what keeps you \emph{awake and alert}. It filters the flood of incoming stimuli so you can focus. When it fails, you aren't just groggy --- you can fall into a \textbf{coma}. It is the brain's on/off switch for consciousness. (p.\,27)
+\end{warnbox}
+
+\subsection{Thalamus (p.\,29)}
+
+\begin{itemize}[nosep]
+  \item Structure between the cerebral cortex and midbrain (derived from the forebrain) (p.\,29).
+  \item \textbf{Relay station}: relays signals from the special senses and motor signals to the cerebral cortex (p.\,29).
+  \item Regulates consciousness, sleep, and alertness (p.\,29).
+\end{itemize}
+
+\begin{tipbox}[Intuition: The Thalamus as a Switchboard (p.\,29)]
+Nearly all sensory information (except smell) passes through the thalamus before reaching the cortex. It's the brain's central switchboard: incoming calls (sensory signals) are routed to the appropriate department (cortical area). Without it, the CEO (frontal lobe) never gets the message. (p.\,29)
+\end{tipbox}
+
+\subsection{Hypothalamus (p.\,30)}
+
+\begin{keybox}[Hypothalamus (p.\,30)]
+Located below the thalamus, just above the brain stem:
+\begin{itemize}[nosep]
+  \item Synthesizes and secretes \textbf{neurohormones} (e.g., ADH, released by the pituitary gland).
+  \item \textbf{Links the nervous system to the endocrine system} via the pituitary gland.
+  \item Controls: body temperature, hunger, thirst, fatigue, circadian cycles.
+  \item Triggers sweating, shivering; monitors osmotic balance of blood (e.g., urine output).
+\end{itemize}
+\end{keybox}
+
+\begin{humorbox}[The Hypothalamus: Your Inner Thermostat (p.\,30)]
+The hypothalamus is the part of your brain that says: ``I'm hungry. I'm thirsty. I'm hot. I'm tired. I need to pee.'' It handles every complaint your body has about its internal environment. It is, essentially, your body's most persistent middle manager. (p.\,30)
+\end{humorbox}
+
+\subsection{Basal Nuclei (Basal Ganglia) (p.\,31)}
+
+\begin{keybox}[Basal Nuclei (p.\,31)]
+\begin{itemize}[nosep]
+  \item A group of nuclei surrounding the thalamus; includes the substantia nigra (p.\,31).
+  \item Involved with: \textbf{voluntary movement}, procedural learning, routine behaviors, eye movements, cognition, emotion (p.\,31).
+  \item \textbf{Damage or loss of dopaminergic neurons} in the substantia nigra $\to$ muscle rigidity, tremors, inability to start/stop intended movements $=$ \textbf{Parkinson's disease} (p.\,31).
+\end{itemize}
+\end{keybox}
+
+\subsection{Limbic System (pp.\,32--34)}
+
+\begin{keybox}[Limbic System --- The ``Emotional Brain'' (pp.\,32--34)]
+A functional network with several components (p.\,32):
+\begin{itemize}[nosep]
+  \item Parts of the thalamus, hypothalamus, and basal nuclei.
+  \item \textbf{Amygdala}: emotion, fear (p.\,32).
+  \item \textbf{Hippocampus}: consolidation of short-term to long-term memory; spatial navigation. First region damaged in Alzheimer's disease $\to$ early symptoms: memory loss, disorientation (p.\,33).
+  \item \textbf{Olfactory bulbs}: smell (p.\,32).
+\end{itemize}
+Involved with emotional behavior: fear, anger, anxiety (p.\,32).
+\end{keybox}
+
+\begin{warnbox}[Hippocampus and Alzheimer's (p.\,33)]
+The hippocampus is one of the \textbf{first regions} damaged in Alzheimer's disease. This is why early symptoms are memory loss and disorientation --- the consolidation system from short-term to long-term memory breaks down before other brain regions are affected. (p.\,33)
+\end{warnbox}
+
+\begin{tipbox}[Intuition: Why Does Smell Trigger Memories? (p.\,32)]
+The olfactory bulbs are part of the limbic system, sitting right next to the amygdala (emotion) and hippocampus (memory). Smell is the only sense that bypasses the thalamus and connects \emph{directly} to the emotional/memory centers. That's why a particular scent can instantly transport you back to a childhood memory with startling emotional vividness. (p.\,32)
+\end{tipbox}
+
+%=============================================================================
+% PART 2: NERVOUS SYSTEM FUNCTION
+%=============================================================================
+
+\newpage
+\begin{center}
+{\Large\bfseries\color{MidnightBlue} Part 2: Nervous System Function (pp.\,36--63)}
+\end{center}
+
+\bigskip
+
+%=============================================================================
+\section{Nervous System Organization (pp.\,38--43)}
+%=============================================================================
+
+\subsection{PNS Divisions (pp.\,38--39)}
+
+\begin{keybox}[PNS: Somatic vs.\ Autonomic (pp.\,38--39)]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+\toprule
+& \textbf{Somatic NS} & \textbf{Autonomic NS (ANS)} \\
+\midrule
+Control & Mostly \textbf{voluntary} & \textbf{Involuntary} (below consciousness) \\
+Targets & Skeletal muscles & Visceral organs (heart, gut, glands) \\
+Examples & Walking, reaching, writing & Heart rate, digestion, pupil dilation \\
+Exceptions & Some involuntary: shivering, reflexes, posture (p.\,39) & Some overlap with conscious mind: breathing (p.\,40) \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\subsection{Autonomic Nervous System: Sympathetic vs.\ Parasympathetic (pp.\,40--42)}
+
+\begin{keybox}[Sympathetic vs.\ Parasympathetic (pp.\,41--42)]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+\toprule
+& \textbf{Sympathetic} & \textbf{Parasympathetic} \\
+\midrule
+Motto & ``Fight or Flight (Freeze)'' & ``Rest and Digest'' \\
+When & Stress, danger, strenuous activity, excitement (p.\,41) & Quiet, low-stress times (p.\,42) \\
+Heart & Increased force and rate (p.\,41) & Slowed heart rate \\
+Blood pressure & Increased (constricts vessels, dilates bronchioles) (p.\,41) & Decreased \\
+Digestion & Suppressed (p.\,41) & Promoted (``housekeeping'') (p.\,42) \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=2.8cm, minimum height=0.8cm, align=center, font=\footnotesize},
+  >=Stealth
+]
+  % ANS central
+  \node[box, fill=gray!15, font=\footnotesize\bfseries] (ans) at (5,3) {Autonomic\\Nervous System};
+
+  % Sympathetic
+  \node[box, fill=red!15, font=\footnotesize\bfseries] (sym) at (1.5,1.5) {Sympathetic};
+  \node[box, fill=red!5] (s1) at (-0.5,0) {$\uparrow$ Heart rate};
+  \node[box, fill=red!5] (s2) at (1.5,0) {$\uparrow$ Blood pressure};
+  \node[box, fill=red!5] (s3) at (3.5,0) {$\downarrow$ Digestion};
+
+  % Parasympathetic
+  \node[box, fill=green!15, font=\footnotesize\bfseries] (para) at (8.5,1.5) {Parasympathetic};
+  \node[box, fill=green!5] (p1) at (6.5,0) {$\downarrow$ Heart rate};
+  \node[box, fill=green!5] (p2) at (8.5,0) {$\uparrow$ Digestion};
+  \node[box, fill=green!5] (p3) at (10.5,0) {Rest \& Digest};
+
+  \draw[->] (ans) -- (sym);
+  \draw[->] (ans) -- (para);
+  \draw[->] (sym) -- (s1);
+  \draw[->] (sym) -- (s2);
+  \draw[->] (sym) -- (s3);
+  \draw[->] (para) -- (p1);
+  \draw[->] (para) -- (p2);
+  \draw[->] (para) -- (p3);
+\end{tikzpicture}
+\end{center}
+
+\begin{humorbox}[Sympathetic vs.\ Parasympathetic (pp.\,41--42)]
+The sympathetic nervous system is your body in \emph{panic mode}: heart pounding, blood pressure spiking, pupils dilated, digestion cancelled. (Your stomach does not need to digest a sandwich while you're running from a bear.)
+
+The parasympathetic system is your body in \emph{couch mode}: slow heart rate, active digestion, rest. It's the system that kicks in after you eat too much at Thanksgiving and cannot move.
+
+They're like the gas and brake pedals of your internal organs. Most of the time, both are partially engaged. (pp.\,41--42)
+\end{humorbox}
+
+\subsection{The Vagus Nerve (p.\,43)}
+
+\begin{keybox}[Vagus Nerve --- Cranial Nerve X (p.\,43)]
+\begin{itemize}[nosep]
+  \item Extends from the head down to the neck, chest, and abdomen (p.\,43).
+  \item Contributes to the innervation of the viscera (output to organs throughout the body).
+  \item \textbf{80--90\% of its fibers are afferent (sensory)} --- it conveys information about the state of the body's organs \emph{back} to the CNS (p.\,43).
+  \item Responsible for: heart rate, gastrointestinal peristalsis, sweating, muscle movements in the mouth (speech, keeping the larynx open for breathing) (p.\,43).
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[HIGH-YIELD: Vagus Nerve Is Mostly Sensory (p.\,43)]
+Despite being part of the \emph{parasympathetic} (efferent/motor) division, \textbf{80--90\%} of vagus nerve fibers are \textbf{afferent (sensory)}, carrying information about organ state back to the brain. This is a common exam trick --- don't assume ``parasympathetic'' means ``only motor output.'' (p.\,43)
+\end{warnbox}
+
+%=============================================================================
+\section{Spinal Cord and Reflexes (pp.\,44--46)}
+%=============================================================================
+
+\begin{keybox}[Spinal Cord (p.\,44)]
+\begin{itemize}[nosep]
+  \item Carries impulses between the brain and PNS (p.\,44).
+  \item \textbf{Sensory info transmitted up} to the brain; \textbf{motor info transmitted down} from the brain (p.\,44).
+  \item Contains \textbf{interneuron circuits} that control motor reflexes (p.\,44).
+  \item \textbf{DAVE} mnemonic: \textbf{D}orsal = \textbf{A}fferent; \textbf{V}entral = \textbf{E}fferent (p.\,44).
+\end{itemize}
+\end{keybox}
+
+\subsection{Reflexes (pp.\,45--46)}
+
+\begin{itemize}[nosep]
+  \item \textbf{Patellar reflex}: simple reflex arc (stretch reflex) (p.\,45).
+  \item \textbf{Withdrawal reflex}: pulling away from a painful stimulus (p.\,46).
+  \item \textbf{Purpose}: reflex arcs allow for \emph{quicker responses} that can keep you safe from harm --- bypassing the brain entirely for speed (p.\,46).
+\end{itemize}
+
+\begin{tipbox}[Intuition: Why Bypass the Brain? (pp.\,45--46)]
+When you touch a hot stove, the withdrawal reflex fires \emph{at the spinal cord level}. The signal doesn't need to travel all the way to the brain, get processed, and come back --- that would take too long, and you'd get a worse burn. Reflexes are the body's emergency override: act first, think later. You pull your hand away \emph{before} you feel the pain. (pp.\,45--46)
+\end{tipbox}
+
+\begin{humorbox}[DAVE (p.\,44)]
+\textbf{D}orsal = \textbf{A}fferent (sensory in), \textbf{V}entral = \textbf{E}fferent (motor out). The mnemonic is ``DAVE.'' Nobody knows who Dave is, but he's arguably the most important person in neuroanatomy. Thank you, Dave. (p.\,44)
+\end{humorbox}
+
+%=============================================================================
+\section{Sensory and Motor Areas of the Brain (pp.\,47--51)}
+%=============================================================================
+
+\subsection{Primary Somatosensory Area (p.\,49)}
+
+\begin{itemize}[nosep]
+  \item Located in the \textbf{parietal lobes} of each hemisphere (p.\,49).
+  \item Integrates touch/pressure, temperature, and pain (p.\,49).
+  \item Stimulating portions of this area causes tingling in related body parts on the \emph{opposite} side of the body (contralateral) (p.\,49).
+\end{itemize}
+
+\subsection{Primary Motor Area (p.\,50)}
+
+\begin{itemize}[nosep]
+  \item Located \textbf{anterior} to the primary somatosensory area (p.\,50).
+  \item Stimulation causes movements of specific body parts on the \emph{opposite} side (p.\,50).
+\end{itemize}
+
+\subsection{The Homunculus (p.\,51)}
+
+\begin{keybox}[Homunculus --- ``Little Man'' (p.\,51)]
+A \textbf{distorted map} showing the correlation between body regions and their representation in the primary somatosensory (or motor) cortex. Body parts with more sensory receptors (hands, lips, face) have \emph{disproportionately large} cortical representation. (p.\,51)
+\end{keybox}
+
+\begin{humorbox}[The Homunculus Is Terrifying (p.\,51)]
+If you built a human body proportional to its cortical representation, you'd get a creature with \emph{enormous} hands, \emph{gigantic} lips, a massive tongue, and a tiny torso. It looks like a fever dream. But it perfectly illustrates that the brain devotes real estate based on \emph{importance}, not size. Your fingertips are more important to your brain than your entire back. (p.\,51)
+\end{humorbox}
+
+%=============================================================================
+\section{Language and the Brain (pp.\,52--56)}
+%=============================================================================
+
+\subsection{Association Areas (p.\,52)}
+
+Association areas surround the sensory and motor areas and function in (p.\,52):
+\begin{itemize}[nosep]
+  \item Integrating information from sensory areas.
+  \item Formulating responses.
+  \item Transmitting responses to the motor cortex.
+\end{itemize}
+
+\subsection{How You Speak a Word You See (p.\,54)}
+
+\begin{keybox}[Speech Pathway --- From Seeing to Speaking (p.\,54)]
+\begin{enumerate}[nosep]
+  \item APs from the eye reach the \textbf{primary visual cortex} (word is seen).
+  \item Word is recognized in the \textbf{visual association area}.
+  \item Word is understood in parts of \textbf{Wernicke's area}.
+  \item APs travel through the \textbf{arcuate fasciculus} to \textbf{Broca's area}.
+  \item In Broca's area, the word is formulated as it will be spoken.
+  \item APs go to the \textbf{premotor area} (movements are planned).
+  \item Then to the \textbf{primary motor cortex} (movements are triggered).
+\end{enumerate}
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=2.6cm, minimum height=0.7cm, align=center, font=\scriptsize},
+  >=Stealth
+]
+  \node[box, fill=blue!10] (vis) at (0,0) {Primary Visual\\Cortex};
+  \node[box, fill=blue!10] (va) at (3.2,0) {Visual Association\\Area};
+  \node[box, fill=orange!10] (wer) at (6.4,0) {Wernicke's\\Area};
+  \node[box, fill=red!10] (bro) at (6.4,-1.5) {Broca's\\Area};
+  \node[box, fill=green!10] (pre) at (3.2,-1.5) {Premotor\\Area};
+  \node[box, fill=green!10] (mot) at (0,-1.5) {Primary Motor\\Cortex};
+
+  \draw[->, thick] (vis) -- (va);
+  \draw[->, thick] (va) -- (wer);
+  \draw[->, thick] (wer) -- node[right, font=\tiny]{Arcuate\\fasciculus} (bro);
+  \draw[->, thick] (bro) -- (pre);
+  \draw[->, thick] (pre) -- (mot);
+  \draw[->, thick] (mot) -- ++(0,-0.8) node[below, font=\tiny]{Speech!};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Broca's and Wernicke's Areas (pp.\,55--56)}
+
+\begin{keybox}[Broca's vs.\ Wernicke's (pp.\,55--56)]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+\toprule
+& \textbf{Broca's Area} & \textbf{Wernicke's Area} \\
+\midrule
+Function & \textbf{Expressing} language; coordinates lips, tongue, jaw for speech (p.\,55) & \textbf{Understanding} and formulating coherent speech (p.\,56) \\
+Damage & Broca's aphasia: \emph{expressive} --- hesitant, distorted speech, few words, poorly pronounced. \textbf{Can comprehend} spoken/written words (p.\,55) & Wernicke's aphasia: \emph{fluent} speech but words make \emph{no sense}; made-up words; poor comprehension; unaware of mistakes (p.\,56) \\
+Connected by & \multicolumn{2}{c}{The \textbf{arcuate fasciculus} (axon bundle) (p.\,56)} \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\begin{warnbox}[Broca's vs.\ Wernicke's Aphasia (pp.\,55--56)]
+\textbf{Broca's}: the patient \emph{knows} what they want to say but \emph{can't get it out}. Speech is halting, effortful, few words. Comprehension is intact.
+
+\textbf{Wernicke's}: the patient speaks \emph{fluently} --- even confidently --- but the words are gibberish. They \emph{don't understand} what's being said to them and are \emph{unaware} they're making errors.
+
+Memory trick: \textbf{B}roca's = \textbf{B}roken speech. \textbf{W}ernicke's = \textbf{W}ord salad.
+\end{warnbox}
+
+\begin{humorbox}[The Cruelest Irony (pp.\,55--56)]
+Broca's aphasia: you know exactly what you want to say, but the words won't come. Imagine having the answer on an exam and your hand refusing to write it.
+
+Wernicke's aphasia: you speak confidently and fluently, completely convinced you're making sense, but you're producing gibberish. You don't even know you're wrong.
+
+Which is worse? Neuroscience says: yes. (pp.\,55--56)
+\end{humorbox}
+
+%=============================================================================
+\section{Memory and the Brain (pp.\,57--61)}
+%=============================================================================
+
+\subsection{Short-Term vs.\ Long-Term Memory (p.\,57)}
+
+\begin{keybox}[Memory Types (p.\,57)]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+\toprule
+& \textbf{Short-Term Memory} & \textbf{Long-Term Memory} \\
+\midrule
+Duration & Transient & Days to years \\
+Mechanism & Changes in membrane potential (EPSPs, IPSPs); reversible changes in ion transport via indirect neurotransmitters (p.\,57) & Permanent biochemical, molecular, and structural changes (p.\,57) \\
+Structural & No new connections & Growth of new dendrites, new synaptic connections (p.\,57) \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\subsection{Long-Term Potentiation (LTP) (pp.\,58--60)}
+
+\begin{keybox}[LTP: Early and Late (pp.\,58--60)]
+\textbf{Early LTP} (pp.\,58--59):
+\begin{itemize}[nosep]
+  \item Caused by short bursts of \textbf{repetitive firing} in presynaptic neurons (p.\,58).
+  \item Result: a single AP \emph{later} evokes a \textbf{greatly enhanced response} in the postsynaptic cell (p.\,58).
+  \item Effect lasts hours to days to weeks (p.\,58).
+  \item Occurs in the \textbf{hippocampus} (p.\,59).
+  \item LTP occurs when a presynaptic cell fires while the postsynaptic membrane is strongly depolarized (p.\,58).
+\end{itemize}
+
+\medskip
+\textbf{Late LTP $\to$ Long-Term Memory} (p.\,60):
+
+Repeated stimulation reaches a threshold, releasing \textbf{dopamine} (modulatory neurotransmitter). The signaling cascade:
+\begin{enumerate}[nosep]
+  \item Dopamine binds a \textbf{GPCR} (specific dopamine receptor).
+  \item G-protein dissociates into subunits.
+  \item Subunits activate \textbf{adenylyl cyclase}.
+  \item Adenylyl cyclase converts ATP $\to$ \textbf{cAMP} (second messenger).
+  \item cAMP activates \textbf{Protein Kinase A (PKA)}.
+  \item PKA phosphorylates \textbf{CREB} (a transcription factor).
+  \item CREB binds DNA, turning on genes that produce proteins for \textbf{new synaptic connections}.
+\end{enumerate}
+
+\medskip
+\textbf{Permanent changes}: increased number/area of synaptic connections, increased dendritic branching, gene transcription, protein synthesis (p.\,60).
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\tiny},
+  >=Stealth
+]
+  \node[box, fill=orange!10] (dop) at (0,0) {Dopamine};
+  \node[box, fill=orange!10] (gpcr) at (2.5,0) {GPCR};
+  \node[box, fill=yellow!15] (gp) at (5,0) {G-protein\\subunits};
+  \node[box, fill=yellow!15] (ac) at (7.5,0) {Adenylyl\\Cyclase};
+  \node[box, fill=green!10] (camp) at (10,0) {cAMP};
+  \node[box, fill=green!10] (pka) at (10,-1.3) {PKA};
+  \node[box, fill=blue!10] (creb) at (7.5,-1.3) {CREB\\(phosphorylated)};
+  \node[box, fill=blue!10] (gene) at (5,-1.3) {Gene\\Transcription};
+  \node[box, fill=red!10] (syn) at (2.5,-1.3) {New Synaptic\\Connections};
+
+  \draw[->, thick] (dop) -- (gpcr);
+  \draw[->, thick] (gpcr) -- (gp);
+  \draw[->, thick] (gp) -- (ac);
+  \draw[->, thick] (ac) -- (camp);
+  \draw[->, thick] (camp) -- (pka);
+  \draw[->, thick] (pka) -- (creb);
+  \draw[->, thick] (creb) -- (gene);
+  \draw[->, thick] (gene) -- (syn);
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Intuition: Why Repetition Works for Studying (pp.\,58--60)]
+LTP is literally the molecular reason why repetition helps you learn. Short bursts of repetitive firing (``memorization'') strengthen the synaptic connection so that the next time a single AP arrives, it evokes a much stronger response. Early LTP (hours--weeks) is like cramming the night before --- temporary. Late LTP triggers permanent structural changes (new dendrites, new connections) by activating gene transcription. That's why \emph{spaced repetition over time} beats a single all-night cram session: you need to reach the threshold for late LTP to build lasting memories. (pp.\,58--60)
+\end{tipbox}
+
+\begin{humorbox}[The Dopamine-CREB Love Story (p.\,60)]
+Your brain's long-term memory system is basically: fire neurons repeatedly $\to$ release dopamine $\to$ activate a transcription factor (CREB) $\to$ build new synapses. You are literally \emph{constructing new brain architecture} every time you study hard enough. The exam is temporary; the dendrites are forever. Well, until neurodegeneration. Let's not think about that. (p.\,60)
+\end{humorbox}
+
+\subsection{Learning (p.\,61)}
+
+\begin{keybox}[Learning (p.\,61)]
+Learning involves a \textbf{change in response} to a stimulus based on stored memories:
+\begin{enumerate}[nosep]
+  \item Store a memory.
+  \item When a stimulus is encountered, scan your memories.
+  \item Modify your response accordingly --- you ``learn.''
+\end{enumerate}
+\end{keybox}
+
+%=============================================================================
+\section{Consciousness (p.\,62)}
+%=============================================================================
+
+\begin{itemize}[nosep]
+  \item One of the most debated areas of research in neuroscience (p.\,62).
+  \item ``Where does consciousness begin?'' remains an open question.
+  \item \textbf{Electroencephalography (EEG)}: records electrical activity along the scalp from firing of neurons within the brain (p.\,62).
+\end{itemize}
+
+\newpage
+%=============================================================================
+\section{Conceptual Quiz Questions}
+%=============================================================================
+
+\begin{enumerate}
+
+%--- Q1 ---
+\item \textbf{Blood-Brain Barrier.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item A patient has a brain infection caused by bacteria. Why is treating it with antibiotics more challenging than treating a skin infection?
+  \item Glucose is a large, hydrophilic molecule --- yet the brain depends on it for energy. How does glucose cross the BBB?
+\end{enumerate}
+
+%--- Q2 ---
+\item \textbf{Meninges and CSF.}
+What would happen to the brain if CSF production stopped? Address both mechanical and chemical consequences.
+
+%--- Q3 ---
+\item \textbf{Hemispheric Lateralization.}
+A patient has a severed corpus callosum. An object is placed in their \emph{left} visual field (processed by the right hemisphere). Can the patient verbally name the object? Why or why not?
+
+%--- Q4 ---
+\item \textbf{Lobe Damage.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item A patient can see perfectly but cannot recognize faces. Which lobe is most likely damaged?
+  \item Another patient has difficulty planning and organizing their daily schedule. Which lobe?
+\end{enumerate}
+
+%--- Q5 ---
+\item \textbf{Sympathetic vs.\ Parasympathetic.}
+A student says: ``The sympathetic and parasympathetic systems always have opposite effects.'' Is this always true? Give an example of an organ where both divisions are active but serve complementary (not simply opposite) roles.
+
+%--- Q6 ---
+\item \textbf{Vagus Nerve Surprise.}
+The vagus nerve is classified as part of the parasympathetic division (efferent/motor). Yet 80--90\% of its fibers are afferent. Why does this make physiological sense? What kind of information is being sent back to the CNS?
+
+%--- Q7 ---
+\item \textbf{Broca's vs.\ Wernicke's.}
+Two patients present with aphasia. Patient A speaks fluently but makes no sense and seems unaware of errors. Patient B struggles to produce words but understands everything said to them. Which area is damaged in each patient? Which patient would be more aware of their deficit, and why?
+
+%--- Q8 ---
+\item \textbf{Reflex Arc Logic.}
+A reflex arc (e.g., withdrawal reflex) does not require the brain. If the brain is not involved, how does the person eventually \emph{feel} the pain? Trace the pathway.
+
+%--- Q9 ---
+\item \textbf{LTP and Memory.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item Explain why early LTP alone is insufficient for forming permanent memories.
+  \item In the late LTP cascade, CREB is a transcription factor that activates gene expression. What would happen to long-term memory formation if CREB were non-functional?
+  \item Why does the involvement of dopamine in late LTP suggest that \emph{emotionally significant} events are more easily remembered?
+\end{enumerate}
+
+%--- Q10 ---
+\item \textbf{Integration Challenge.}
+A person sees a snake, screams, jumps back, and then feels fear. Trace this response through the following structures in order: retina, primary visual cortex, visual association area, amygdala (limbic system), hypothalamus (sympathetic activation), primary motor cortex, and brainstem (heart rate increase). What role does each structure play?
+
+\end{enumerate}
+
+\newpage
+%=============================================================================
+\section{Answer Key}
+%=============================================================================
+
+\begin{enumerate}
+
+%--- A1 ---
+\item \textbf{Blood-Brain Barrier.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item The BBB has tight junctions that block large and hydrophilic molecules --- including most antibiotics --- from crossing into the brain. Bacteria that cross the BBB are therefore sheltered from drugs that cannot follow. Treatment requires antibiotics specifically designed to cross the BBB or methods that temporarily compromise it (p.\,9).
+  \item Glucose crosses via \textbf{active transport} using specific protein transporters embedded in the endothelial cells of the BBB. It's too large and hydrophilic for passive diffusion, so dedicated transport is required (p.\,9).
+\end{enumerate}
+
+%--- A2 ---
+\item \textbf{Meninges and CSF.}
+Without CSF: (1) \textbf{Mechanically}, the brain would lose buoyancy and rest on the floor of the cranium, compressing and killing nervous tissue. It would also lose shock absorption against jolts (p.\,12). (2) \textbf{Chemically}, the brain would lose its nutrient supply, waste removal system, and chemical stability. Toxic metabolites would accumulate and ion balance would be disrupted (pp.\,11--12).
+
+%--- A3 ---
+\item \textbf{Hemispheric Lateralization.}
+No. The left visual field is processed by the \emph{right} hemisphere. Language production (Broca's area) is in the \emph{left} hemisphere. With a severed corpus callosum, the right hemisphere cannot send the visual information to the left hemisphere for verbal naming. The patient may be able to pick up the object with their left hand (right hemisphere controls left hand) but cannot \emph{say} what it is (pp.\,18--19, 55).
+
+%--- A4 ---
+\item \textbf{Lobe Damage.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item The \textbf{temporal lobe} (involved in recognition and memory) or the association areas between temporal/occipital lobes. The occipital lobe handles seeing, but recognizing what you see involves further processing (pp.\,22--23).
+  \item The \textbf{frontal lobe}, which controls executive function: planning, organizing, problem solving, attention (p.\,22).
+\end{enumerate}
+
+%--- A5 ---
+\item \textbf{Sympathetic vs.\ Parasympathetic.}
+Not always purely opposite. For example, \textbf{breathing}: both systems are active. The sympathetic system dilates bronchioles (more air in during stress), while the parasympathetic system can constrict them at rest. But they work together to maintain appropriate airflow --- both partially engaged at all times. Similarly, some organs receive predominantly one type of innervation. The claim of ``always opposite'' is an oversimplification (pp.\,40--42).
+
+%--- A6 ---
+\item \textbf{Vagus Nerve Surprise.}
+The vagus nerve innervates visceral organs (heart, gut, lungs). For the brain to regulate these organs effectively, it needs \emph{constant feedback} about their current state (heart rate, gut fullness, blood pressure, etc.). The 80--90\% afferent fibers carry this interoceptive information back to the CNS. Without this feedback, the brain would be regulating organs blindly (p.\,43).
+
+%--- A7 ---
+\item \textbf{Broca's vs.\ Wernicke's.}
+Patient A (fluent but nonsensical) = \textbf{Wernicke's area} damage. Patient B (halting speech but good comprehension) = \textbf{Broca's area} damage. Patient \textbf{B} would be more aware of their deficit because their comprehension is intact --- they can understand what others say and realize their own speech is impaired. Patient A is typically \emph{unaware} of their errors because their comprehension itself is damaged (pp.\,55--56).
+
+%--- A8 ---
+\item \textbf{Reflex Arc Logic.}
+The reflex arc (sensory neuron $\to$ interneuron in spinal cord $\to$ motor neuron) generates the withdrawal \emph{immediately}. But the sensory neuron also sends a \emph{parallel signal} ascending the spinal cord to the brain via the spinothalamic tract. When this signal reaches the thalamus and is relayed to the somatosensory cortex, the person \emph{consciously perceives} the pain --- but by then, the hand has already been withdrawn. The reflex and the conscious perception happen in parallel, not sequentially (pp.\,44--46).
+
+%--- A9 ---
+\item \textbf{LTP and Memory.}
+\begin{enumerate}[label=(\alph*), nosep]
+  \item Early LTP strengthens existing synaptic connections through transient changes (e.g., more receptors on the postsynaptic membrane), but it does not produce \emph{structural} changes. Without new synaptic connections, new dendrites, and gene expression changes, the enhancement fades within hours to weeks (pp.\,58--59).
+  \item Without functional CREB, the late LTP signaling cascade would be blocked at step 6. Genes that produce proteins for new synaptic connections would never be activated. Short-term and early LTP might still work, but \emph{permanent long-term memories could not form}. The person could learn temporarily but would not consolidate memories (p.\,60).
+  \item Dopamine is the neurotransmitter that initiates the late LTP cascade. Emotionally significant events (rewards, threats, surprises) trigger greater dopamine release from the VTA and substantia nigra. More dopamine $\to$ stronger activation of the GPCR/cAMP/PKA/CREB pathway $\to$ more robust gene expression $\to$ stronger, more permanent synaptic remodeling. This is why you remember your first kiss but not your 47th Tuesday (pp.\,26, 60).
+\end{enumerate}
+
+%--- A10 ---
+\item \textbf{Integration Challenge.}
+\begin{enumerate}[nosep]
+  \item \textbf{Retina}: photoreceptors detect the snake's image, generating APs.
+  \item \textbf{Primary visual cortex} (occipital lobe): processes the raw visual signal (``I see a shape'').
+  \item \textbf{Visual association area}: recognizes the shape as a snake.
+  \item \textbf{Amygdala} (limbic system): assigns emotional significance --- \emph{threat detected}. Triggers the fear response.
+  \item \textbf{Hypothalamus}: activates the \emph{sympathetic nervous system} (fight-or-flight). Triggers adrenaline release.
+  \item \textbf{Primary motor cortex}: initiates the jump-back movement (voluntary motor response via efferent neurons).
+  \item \textbf{Brainstem} (medulla): increases heart rate and respiration rate via autonomic control.
+\end{enumerate}
+Note: the amygdala can trigger the fear response \emph{before} conscious awareness catches up --- you jump before you ``decide'' to. (pp.\,23, 25, 30, 32, 41, 50)
+
+\end{enumerate}
+
+\end{document}

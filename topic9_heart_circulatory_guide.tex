@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, calc}
+
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhead[L]{Biol 216 -- The Heart and Circulatory System}
+\fancyhead[R]{Spring 2026}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{RoyalBlue}}{\thesubsection}{1em}{}
+
+\newtcolorbox{keybox}[1][]{colback=blue!5!white, colframe=MidnightBlue, title=#1, breakable}
+\newtcolorbox{warnbox}[1][]{colback=red!5!white, colframe=RedOrange, title=#1, breakable}
+\newtcolorbox{tipbox}[1][]{colback=green!5!white, colframe=OliveGreen, title=#1, breakable}
+\newtcolorbox{humorbox}[1][]{colback=violet!5!white, colframe=Plum, title=#1, breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{MidnightBlue} Biol 216 --- Topic 9: The Heart and The Circulatory System}\\[6pt]
+{\large Pages 1--99 $\mid$ Spring 2026}\\[4pt]
+\textit{All content derived from the Biol 216 Topic 9 lecture slides.}
+\end{center}
+\vspace{0.5cm}
+
+%=============================================================================
+\section{Blood and Its Components}
+%=============================================================================
+
+Blood is a \textbf{fluid connective tissue}: 4--5 liters in humans, consisting of cells suspended in a fluid matrix called \textbf{plasma} (pp.\,3--4).
+
+\begin{keybox}[Blood Components]
+\begin{center}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Key Facts} \\
+\midrule
+\textbf{Plasma} & 91\% water; contains ions (Na$^+$, K$^+$, Ca$^{2+}$, Cl$^-$, HCO$_3^-$), dissolved gases (O$_2$, CO$_2$), glucose, amino acids, lipids, vitamins, hormones, and plasma proteins (p.\,5). \\
+\textbf{Erythrocytes} (RBCs) & Contain \textbf{hemoglobin} (transports O$_2$). Mature RBCs lack nuclei and organelles. Flexible enough to squeeze through capillaries. Lifespan $\approx 4$ months (p.\,6). \\
+\textbf{Leukocytes} (WBCs) & Defend against pathogens; eliminate dead/dying cells and debris (p.\,6). \\
+\textbf{Platelets} & Cell fragments; trigger clotting by sticking to exposed collagen at vessel damage sites, releasing factors to recruit more platelets and seal the wound (p.\,6). \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\subsection{Plasma Proteins}
+\begin{itemize}[nosep]
+    \item \textbf{Albumins}: maintain osmotic balance, pH buffering, transport hormones/waste/drugs (p.\,5).
+    \item \textbf{Globulins}: transport lipids and fat-soluble vitamins; immunoglobulins act as antibodies (p.\,5).
+    \item \textbf{Fibrinogen}: essential for blood clotting (p.\,5).
+\end{itemize}
+
+All blood cells develop in \textbf{red bone marrow} (vertebrae, sternum, ribs, pelvis) from multipotent stem cells that give rise to \textbf{myeloid} and \textbf{lymphoid} stem cell lineages (p.\,4).
+
+\begin{tipbox}[Why Mature RBCs Have No Nucleus]
+Removing the nucleus maximizes space for hemoglobin and makes the cell more flexible---ideal for squeezing through capillaries whose diameter is often smaller than the RBC itself. The trade-off: no DNA means no repair, no division, so RBCs have a finite lifespan ($\sim$4 months) and must be continuously replaced by bone marrow.
+\end{tipbox}
+
+\begin{humorbox}[Blood Component Personalities]
+Erythrocytes: the Uber drivers---they pick up O$_2$, drop it off, never stay long, and are completely replaceable. Leukocytes: the bouncers---they find trouble and deal with it. Platelets: the duct tape of the circulatory system---small, fragmented, and oddly effective.
+\end{humorbox}
+
+%=============================================================================
+\section{Heart Anatomy and the Dual Circuit}
+%=============================================================================
+
+The mammalian heart is a \textbf{four-chambered pump}: two \textbf{atria} (upper, receiving chambers) and two \textbf{ventricles} (lower, pumping chambers) (p.\,9).
+
+\begin{keybox}[Heart Valves and Circuits]
+\textbf{Valves} ensure one-way blood flow (p.\,11):
+\begin{itemize}[nosep]
+    \item \textbf{Atrioventricular (AV) valves}: between atria and ventricles (tricuspid on right, mitral/bicuspid on left).
+    \item \textbf{Semilunar (SL) valves}: between ventricles and great arteries (pulmonary SL on right, aortic SL on left).
+\end{itemize}
+\textbf{Two circuits} (p.\,9):
+\begin{itemize}[nosep]
+    \item \textbf{Pulmonary circuit}: Right ventricle $\rightarrow$ lungs $\rightarrow$ left atrium. \emph{Oxygenates} blood.
+    \item \textbf{Systemic circuit}: Left ventricle $\rightarrow$ body $\rightarrow$ right atrium. \emph{Delivers} O$_2$, removes CO$_2$.
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[Pulmonary Vessels Break the Rules (p.\,12)]
+\textbf{Pulmonary arteries carry deoxygenated blood} (away from the heart to the lungs). \textbf{Pulmonary veins carry oxygenated blood} (back to the heart). The definitions of ``artery'' and ``vein'' are based on \emph{direction of flow} (away from vs.\ toward the heart), \emph{not} oxygen content. This is one of the most commonly missed points on exams.
+\end{warnbox}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, minimum width=2.5cm, minimum height=1cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick}
+]
+    % Heart chambers
+    \node[box, fill=red!10] (RA) at (0,2) {Right\\Atrium};
+    \node[box, fill=red!10] (RV) at (0,0) {Right\\Ventricle};
+    \node[box, fill=blue!10] (LA) at (6,2) {Left\\Atrium};
+    \node[box, fill=blue!10] (LV) at (6,0) {Left\\Ventricle};
+    
+    % Lungs
+    \node[box, fill=green!10] (Lungs) at (3,4) {Lungs};
+    % Body
+    \node[box, fill=orange!10] (Body) at (3,-2) {Body};
+    
+    % Pulmonary circuit
+    \draw[arr, RedOrange] (RV) -- (RV |- Lungs.south) node[midway, left, font=\scriptsize] {Pulm.\ artery} -- (Lungs.south west);
+    \draw[arr, MidnightBlue] (Lungs.south east) -- (LA |- Lungs.south) node[midway, right, font=\scriptsize] {Pulm.\ vein} -- (LA);
+    
+    % Systemic circuit
+    \draw[arr, MidnightBlue] (LV) -- (LV |- Body.north) node[midway, right, font=\scriptsize] {Aorta} -- (Body.north east);
+    \draw[arr, RedOrange] (Body.north west) -- (RA |- Body.north) node[midway, left, font=\scriptsize] {Vena cava} -- (RA);
+    
+    % Internal
+    \draw[arr, gray] (RA) -- (RV) node[midway, right, font=\scriptsize] {AV valve};
+    \draw[arr, gray] (LA) -- (LV) node[midway, left, font=\scriptsize] {AV valve};
+    
+    % Legend
+    \node[font=\scriptsize, RedOrange] at (8, 3.5) {Deoxygenated};
+    \node[font=\scriptsize, MidnightBlue] at (8, 3) {Oxygenated};
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Why Separate Circuits? (p.\,13)]
+A dual circuit keeps \emph{oxygenated} and \emph{deoxygenated} blood separate. The pulmonary circuit operates at \textbf{lower pressure} (gentler on the delicate lung capillaries), while the systemic circuit operates at \textbf{higher pressure} to push blood throughout the entire body. If both shared one circuit, systemic pressure would damage the lungs, or pulmonary pressure would be insufficient for the body.
+\end{tipbox}
+
+%=============================================================================
+\section{The Cardiac Cycle, Pressures, and Cardiac Output}
+%=============================================================================
+
+\subsection{Systole and Diastole}
+The heartbeat alternates between two phases (p.\,17):
+\begin{itemize}[nosep]
+    \item \textbf{Systole}: ventricles contract, pushing blood into arteries at \textbf{peak (systolic) pressure}.
+    \item \textbf{Diastole}: ventricles relax, chambers fill; arterial pressure falls to \textbf{minimum (diastolic) pressure}.
+\end{itemize}
+
+Blood moves because of \textbf{pressure differences}. The systole--diastole sequence = the \textbf{cardiac cycle}, triggered by action potentials spreading across cardiac muscle membranes (p.\,17).
+
+\begin{keybox}[Preload and Afterload (pp.\,19--20)]
+\begin{itemize}[nosep]
+    \item \textbf{Preload}: the degree of ventricular stretch at the end of diastole (left ventricular end-diastolic pressure, LVEDP). The heart is ``loading up'' for the next contraction.
+    \item \textbf{Afterload}: the systemic vascular resistance the heart must overcome to open the semilunar valve and eject blood.
+\end{itemize}
+\end{keybox}
+
+\subsection{Stroke Volume and Cardiac Output}
+\begin{keybox}[Key Equations (pp.\,22--24)]
+\[
+\text{Stroke Volume (SV)} = \text{EDV} - \text{ESV}
+\]
+\begin{itemize}[nosep]
+    \item EDV = end-diastolic volume (blood in ventricle after filling)
+    \item ESV = end-systolic volume (blood remaining after contraction)
+    \item At rest: SV $\approx$ 50--70 mL/beat; intense exercise: up to 110--130 mL/beat
+\end{itemize}
+\[
+\text{Cardiac Output (CO)} = \text{SV} \times \text{HR}
+\]
+\begin{itemize}[nosep]
+    \item At rest: CO $\approx$ 5 L/min
+    \item Intense exercise: CO can reach 20--40 L/min
+\end{itemize}
+Two ways to increase CO: increase SV and/or increase HR (p.\,24).
+\end{keybox}
+
+\subsection{The Frank--Starling Mechanism}
+\begin{keybox}[Frank--Starling Law (pp.\,28--30)]
+\textbf{Increased stretch $=$ increased force of contraction.}
+\begin{itemize}[nosep]
+    \item More venous return $\rightarrow$ greater ventricular filling $\rightarrow$ more stretch of cardiac muscle $\rightarrow$ stronger contraction $\rightarrow$ greater stroke volume.
+    \item At rest, cardiac muscle is \emph{not} at its optimal sarcomere length (unlike resting skeletal muscle). More blood returning stretches the sarcomeres closer to optimal, increasing cross-bridge activity and force.
+    \item The ventricular function curve shows that SV rises with increasing end-diastolic volume (p.\,30).
+\end{itemize}
+\end{keybox}
+
+\begin{tipbox}[Frank--Starling as a Self-Balancing Mechanism]
+Imagine a rubber band: the more you stretch it, the harder it snaps back (up to a point). The heart does the same---more blood in, stronger contraction out. This ensures that the output of the left and right ventricles stays matched: if more blood returns to the right heart (e.g., during exercise), it pumps more to the lungs, which sends more to the left heart, which pumps more to the body. Automatic balancing, no neural input needed.
+\end{tipbox}
+
+\begin{warnbox}[Skeletal vs.\ Cardiac Muscle Length--Tension]
+Skeletal muscle sits near its optimal length at rest. Cardiac muscle sits \emph{below} its optimal length at rest. This means the heart has ``room to grow''---increasing venous return moves it \emph{toward} optimal, boosting force. This is the opposite of what happens if you overstretch skeletal muscle past its optimum.
+\end{warnbox}
+
+\begin{humorbox}[The Frank--Starling Mechanism]
+The Frank--Starling law is the biological equivalent of ``the more work you dump on me, the harder I'll work.'' Except the heart never files a complaint with HR---it just pumps harder and asks for more venous return.
+\end{humorbox}
+
+%=============================================================================
+\section{Autonomic Regulation of the Heart}
+%=============================================================================
+
+Both parasympathetic and sympathetic fibers innervate the heart to modulate heart rate, force of contraction, and thereby maintain homeostasis of blood pressure, O$_2$/CO$_2$ levels, and pH (p.\,32).
+
+\subsection{Parasympathetic: The Brake}
+\begin{keybox}[Parasympathetic Effects (pp.\,32--33)]
+\begin{itemize}[nosep]
+    \item \textbf{Vagus nerve} carries parasympathetic fibers to the SA node.
+    \item Neurotransmitter: \textbf{Acetylcholine (ACh)}.
+    \item ACh binds \textbf{M2 muscarinic receptors} (metabotropic) on cardiac cell membranes.
+    \item Effect: opens K$^+$ channels $\rightarrow$ K$^+$ flows out $\rightarrow$ \textbf{hyperpolarization}.
+    \item Also \emph{decreases} permeability to Na$^+$ and Ca$^{2+}$.
+    \item Hyperpolarized membrane takes longer to reach threshold $\rightarrow$ \textbf{heart rate decreases}.
+\end{itemize}
+\end{keybox}
+
+\subsection{Sympathetic: The Accelerator}
+\begin{keybox}[Sympathetic Effects (pp.\,35--43)]
+\begin{itemize}[nosep]
+    \item Sympathetic nerves from the thoracic spinal cord innervate SA node, AV node, coronary vessels, and myocardium.
+    \item Principal neurotransmitters: \textbf{norepinephrine} (from postganglionic sympathetic neurons) and \textbf{epinephrine} (hormone from adrenal medulla).
+    \item Both are \textbf{catecholamines} (derived from tyrosine), binding \textbf{$\beta$-adrenergic receptors} (metabotropic) on cardiac cells.
+    \item Effect: G-protein $\rightarrow$ cAMP accumulation $\rightarrow$ opens Ca$^{2+}$ slow channels and Na$^+$ channels $\rightarrow$ faster and stronger depolarization (pp.\,37--38).
+    \item Result: \textbf{increased heart rate} and \textbf{increased force of contraction}.
+\end{itemize}
+Four specific targets of sympathetic stimulation (p.\,42):
+\begin{enumerate}[nosep]
+    \item Channels bringing Ca$^{2+}$ into the cell $\rightarrow$ faster contraction.
+    \item Channels releasing Ca$^{2+}$ from the sarcoplasmic reticulum $\rightarrow$ more Ca$^{2+}$ available.
+    \item Ca$^{2+}$--troponin interaction $\rightarrow$ faster binding = faster contraction.
+    \item Ca$^{2+}$ reuptake into SR $\rightarrow$ faster relaxation = shorter beat duration.
+\end{enumerate}
+Net effect: shorter, \emph{stronger} heartbeats = more beats per minute, each pumping more blood (p.\,43).
+\end{keybox}
+
+\begin{tipbox}[Receptor Recap (p.\,34)]
+\textbf{Ionotropic} receptors form an ion channel pore directly (fast). \textbf{Metabotropic} receptors use G-protein cascades to open channels indirectly (slower but amplifiable). The heart's muscarinic (M2) ACh receptors and $\beta$-adrenergic receptors are both \emph{metabotropic}, which makes sense---the heart doesn't need millisecond-speed neurotransmitter responses like a skeletal muscle.
+\end{tipbox}
+
+\begin{warnbox}[Nicotinic vs.\ Muscarinic ACh Receptors]
+Nicotinic ACh receptors (nAChR) are \textbf{ionotropic} (Na$^+$/K$^+$ channel)---found at neuromuscular junctions. Muscarinic ACh receptors (mAChR, like M2 in the heart) are \textbf{metabotropic} (G-protein coupled). Same neurotransmitter (ACh), totally different receptor mechanism and effect. Don't conflate them.
+\end{warnbox}
+
+\begin{humorbox}[Sympathetic vs.\ Parasympathetic]
+The sympathetic system texts the heart: ``THERE'S A BEAR. PUMP FASTER. HERE'S SOME EPINEPHRINE.'' The parasympathetic system texts back: ``There is no bear. Calm down. Here's some acetylcholine.'' Your resting heart rate is basically the result of these two arguing 70 times per minute.
+\end{humorbox}
+
+%=============================================================================
+\section{Cardiac Electrical Activity and Conduction}
+%=============================================================================
+
+\subsection{Myogenic Hearts and Autorhythmicity}
+The mammalian heart is \textbf{myogenic}: contractions are initiated \emph{within the heart itself}, not by the nervous system. Nerves only regulate the \emph{rate}. The heart is \textbf{autorhythmic}---pacemaker cells in the SA node spontaneously generate action potentials at regular intervals (p.\,49).
+
+\subsection{Cardiac Conduction Pathway}
+\begin{keybox}[Conduction System (pp.\,50--55)]
+\begin{enumerate}[nosep]
+    \item \textbf{SA node} (pacemaker) spontaneously depolarizes $\sim$100 times/min intrinsically, modulated to $\sim$70 bpm by autonomic input (p.\,50).
+    \item AP spreads rapidly through the \textbf{atria} via specialized conduction channels.
+    \item Signal arrives at the \textbf{AV node}---transmission is \emph{deliberately slowed} (small-diameter conducting fibers = slow conduction velocity) (p.\,52).
+    \item Signal passes to the \textbf{Bundle of His} (left and right bundle branches)---rapid spread.
+    \item \textbf{Purkinje fibers} deliver the AP rapidly to the ventricular walls $\rightarrow$ ventricular contraction.
+\end{enumerate}
+\textbf{Critical}: No direct electrical connection between atrial and ventricular muscle cells---only the AV-node pathway links them (p.\,52).
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.8cm,
+    step/.style={draw, rounded corners, fill=blue!8, text width=4cm, align=center, minimum height=1cm, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick, MidnightBlue}
+]
+    \node[step] (sa) {SA node\\(pacemaker, $\sim$70 bpm)};
+    \node[step, below of=sa] (atria) {Atrial muscle\\(rapid spread)};
+    \node[step, below of=atria] (av) {AV node\\(\textbf{slow} conduction)};
+    \node[step, below of=av] (his) {Bundle of His\\(left/right branches)};
+    \node[step, below of=his] (purk) {Purkinje fibers\\$\rightarrow$ Ventricular contraction};
+    
+    \draw[arr] (sa) -- (atria);
+    \draw[arr] (atria) -- (av);
+    \draw[arr] (av) -- (his) node[midway, right, font=\scriptsize, RedOrange] {Delay here!};
+    \draw[arr] (his) -- (purk);
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Why the AV Node Delay? (pp.\,53--54)]
+The atria and ventricles must \emph{not} contract simultaneously. The AV-node delay ensures the atria finish contracting (filling the ventricles) \emph{before} the ventricles contract (ejecting blood). Without this delay, the ventricles would try to pump before they're full---like squeezing a water balloon before you've finished filling it.
+\end{tipbox}
+
+\subsection{SA Node Action Potential---Pacemaker Potential}
+The SA node generates rhythmic APs through a unique ion channel choreography (pp.\,56--57):
+
+\begin{keybox}[Pacemaker Potential Steps]
+\begin{enumerate}[nosep]
+    \item \textbf{Declining K$^+$ permeability}: K$^+$ outflow gradually decreases, allowing membrane potential to rise.
+    \item \textbf{Funny channels (I$_f$)}: open at low membrane potentials, allowing Na$^+$ influx. Named ``funny'' because they activate on \emph{hyperpolarization} (opposite of most channels). They close as potential rises.
+    \item \textbf{Transient Ca$^{2+}$ channels} (T-type): open, bringing Ca$^{2+}$ in.
+    \item \textbf{Threshold reached}: Long-lasting Ca$^{2+}$ channels (L-type) open $\rightarrow$ rapid Ca$^{2+}$ influx $\rightarrow$ AP peak.
+    \item \textbf{Repolarization}: K$^+$ channels open, K$^+$ flows out, membrane repolarizes.
+    \item Cycle repeats---gradual depolarization begins again.
+\end{enumerate}
+\end{keybox}
+
+\begin{keybox}[L-type vs.\ T-type Ca$^{2+}$ Channels (p.\,58)]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{T-type (Transient)} & \textbf{L-type (Long-lasting)} \\
+\midrule
+Activation threshold & Lower voltage & Higher voltage \\
+Open duration & Brief & Prolonged \\
+Role & \emph{Initiating} depolarization & \emph{Sustaining} the AP (plateau) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\subsection{Autonomic Effects on Pacemaker Rate}
+\begin{itemize}[nosep]
+    \item \textbf{Sympathetic} (norepinephrine): increases P$_{\text{Na}}$ and P$_{\text{Ca}}$ $\rightarrow$ faster depolarization $\rightarrow$ \textbf{faster heart rate} (p.\,60).
+    \item \textbf{Parasympathetic} (ACh): decreases P$_{\text{Na}}$ and P$_{\text{Ca}}$, increases P$_{\text{K}}$ $\rightarrow$ slower depolarization $\rightarrow$ \textbf{slower heart rate} (p.\,61).
+\end{itemize}
+
+\begin{humorbox}[Funny Channels]
+They're called ``funny'' because they open when most channels would close (on hyperpolarization). They're the contrarians of the ion channel world. ``Oh, the membrane is really negative? Perfect, let me open up and let sodium in.'' It's \emph{because} of this rebellious behavior that your heart spontaneously beats without being told to. Funny channels: small name, huge job.
+\end{humorbox}
+
+\subsection{Cardiac Muscle Action Potential (Long-Duration AP)}
+Cardiac muscle cells (driven by SA node output, not self-pacing) have a distinctly \textbf{long} AP compared to skeletal muscle (pp.\,63--66):
+\begin{enumerate}[nosep]
+    \item \textbf{Rapid depolarization}: Na$^+$ channels open $\rightarrow$ Na$^+$ rushes in $\rightarrow$ AP peaks.
+    \item \textbf{Plateau phase}: Some K$^+$ channels \emph{close} (delaying repolarization), while Ca$^{2+}$ channels (L-type) \emph{open} and remain open for a prolonged period $\rightarrow$ sustained depolarization.
+    \item \textbf{Repolarization}: K$^+$ channels eventually open; Ca$^{2+}$ channels close $\rightarrow$ membrane returns to resting potential.
+\end{enumerate}
+
+\begin{warnbox}[Why the Long AP Matters (pp.\,66--67)]
+The long plateau prevents \textbf{tetanus} in cardiac muscle. In skeletal muscle, a second AP can arrive before relaxation, causing summation and eventually tetanus. In the heart, the long AP and its associated long refractory period mean the muscle \emph{must} fully relax before it can be stimulated again. This prevents sustained contraction (tetanus), which would be \textbf{fatal}---the heart must cyclically contract and relax to pump blood.
+\end{warnbox}
+
+\subsection{Excitation--Contraction Coupling: Cardiac vs.\ Skeletal}
+\begin{keybox}[E--C Coupling Comparison (p.\,68)]
+\begin{center}
+\begin{tabular}{@{}p{5.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{Skeletal Muscle} & \textbf{Cardiac Muscle} \\
+\midrule
+AP in T-tubule \emph{directly} opens Ca$^{2+}$ channels on the SR. & AP opens \textbf{voltage-gated Ca$^{2+}$ channels} in the T-tubule membrane first; Ca$^{2+}$ enters from \emph{extracellular} fluid. \\
+ & This Ca$^{2+}$ binds receptors on the SR $\rightarrow$ opens SR Ca$^{2+}$ channels $\rightarrow$ large Ca$^{2+}$ release into cytosol (``\textbf{calcium-induced calcium release}''). \\
+Ca$^{2+}$ binds troponin $\rightarrow$ contraction. & Same: Ca$^{2+}$ binds troponin $\rightarrow$ contraction. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\begin{tipbox}[Calcium-Induced Calcium Release]
+Think of it as a two-step amplification: a small amount of extracellular Ca$^{2+}$ enters through T-tubule channels and acts as a \emph{trigger} to release a much larger Ca$^{2+}$ store from the SR. It's like lighting a fuse (small Ca$^{2+}$ entry) to set off the main charge (SR Ca$^{2+}$ flood).
+\end{tipbox}
+
+%=============================================================================
+\section{The Electrocardiogram (ECG/EKG)}
+%=============================================================================
+
+An ECG records the \textbf{electrical activity} of the heart as detected at the body surface (p.\,69).
+
+\begin{keybox}[ECG Waves and Intervals (pp.\,70--73)]
+\begin{center}
+\begin{tabular}{@{}lp{7.5cm}l@{}}
+\toprule
+\textbf{Component} & \textbf{Represents} & \textbf{Duration} \\
+\midrule
+\textbf{P wave} & Atrial depolarization (SA node $\rightarrow$ atria) & 0.08--0.10 s \\
+\textbf{P--R interval} & Onset of atrial depolarization to onset of ventricular depolarization (includes AV node delay) & 0.12--0.20 s \\
+\textbf{QRS complex} & Ventricular depolarization & 0.06--0.10 s \\
+\textbf{S--T segment} & Ventricles fully depolarized (plateau phase of ventricular AP) & --- \\
+\textbf{T wave} & Ventricular repolarization & --- \\
+\textbf{Q--T interval} & Total ventricular depolarization + repolarization ($\approx$ duration of ventricular AP) & 0.20--0.40 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+Note: Atrial repolarization is not visible because it is masked by the much larger QRS complex occurring simultaneously (p.\,72).
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.2, yscale=0.9]
+    % Baseline
+    \draw[thick] (0,0) -- (10,0);
+    
+    % ECG trace
+    \draw[very thick, MidnightBlue, smooth] plot coordinates {
+        (0,0) (0.5,0) (1,0.8) (1.5,0) (2.2,0) 
+        (2.5,-0.3) (2.8,2.5) (3.1,-0.5) (3.4,0)
+        (4.5,0) (5,0.6) (5.8,0) (6.5,0)
+    };
+    
+    % Labels
+    \node[above, font=\small\bfseries, OliveGreen] at (1,0.9) {P};
+    \node[below, font=\small\bfseries, RedOrange] at (2.5,-0.4) {Q};
+    \node[above, font=\small\bfseries, RedOrange] at (2.8,2.6) {R};
+    \node[below, font=\small\bfseries, RedOrange] at (3.1,-0.6) {S};
+    \node[above, font=\small\bfseries, Plum] at (5,0.7) {T};
+    
+    % Intervals
+    \draw[{Stealth}-{Stealth}, thick, OliveGreen] (0.5,-1.2) -- (2.2,-1.2) 
+        node[midway, below, font=\scriptsize] {P--R interval};
+    \draw[{Stealth}-{Stealth}, thick, RedOrange] (2.5,-2) -- (3.4,-2)
+        node[midway, below, font=\scriptsize] {QRS};
+    \draw[{Stealth}-{Stealth}, thick, gray] (3.4,-1.2) -- (4.5,-1.2)
+        node[midway, below, font=\scriptsize] {S--T segment};
+    \draw[{Stealth}-{Stealth}, thick, Plum] (2.5,-2.8) -- (5.8,-2.8)
+        node[midway, below, font=\scriptsize] {Q--T interval};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[ECG Deflection Rules (p.\,70)]
+\begin{itemize}[nosep]
+    \item Depolarization \emph{toward} the positive electrode $\rightarrow$ \textbf{positive} deflection.
+    \item Depolarization \emph{away from} the positive electrode $\rightarrow$ \textbf{negative} deflection.
+    \item Repolarization \emph{toward} the positive electrode $\rightarrow$ \textbf{negative} deflection.
+    \item Repolarization \emph{away from} the positive electrode $\rightarrow$ \textbf{positive} deflection.
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[ECG Diagnostic Reasoning (pp.\,75--77)]
+If the AV node conducts more slowly than normal $\rightarrow$ the \textbf{P--R interval lengthens} (longer delay between atrial and ventricular depolarization).\\
+If the ventricular AP were shorter $\rightarrow$ the \textbf{S--T segment shortens} (plateau phase is briefer, ventricles repolarize sooner).\\
+These are the types of reasoning questions that show up on exams.
+\end{warnbox}
+
+\begin{humorbox}[Reading an ECG]
+The P wave is the atria politely knocking: ``Excuse me, ventricles, blood incoming.'' The QRS is the ventricles kicking down the door. The T wave is everyone calming down and resetting. The S--T segment? That's the ventricles holding the door open, maintaining the plateau, making sure all the blood gets out before they relax. Atrial repolarization doesn't show up because it's drowned out by the ventricles' drama---a metaphor for every group project.
+\end{humorbox}
+
+%=============================================================================
+\section{Blood Vessels}
+%=============================================================================
+
+\begin{keybox}[Blood Vessel Types (pp.\,80--82)]
+\begin{center}
+\begin{tabular}{@{}lp{8.5cm}@{}}
+\toprule
+\textbf{Vessel} & \textbf{Key Features} \\
+\midrule
+\textbf{Arteries} & Carry blood \emph{away} from heart. Thick walls (endothelium + smooth muscle + elastin). Large diameter, low resistance. Elastic recoil maintains pressure between beats (p.\,81). \\
+\textbf{Arterioles} & Smallest arteries. Constrict/dilate to regulate flow and pressure into capillaries. Primary site of \textbf{resistance regulation} (p.\,81). \\
+\textbf{Capillaries} & Site of exchange. Thinnest walls (single endothelial layer). No smooth muscle. Huge total surface area. Slowest flow velocity (p.\,82). \\
+\textbf{Venules} & Collect blood from capillaries (p.\,80). \\
+\textbf{Veins} & Return blood to heart. Thinner walls than arteries. Act as blood \emph{reservoirs}. One-way \textbf{valves} prevent backflow. Skeletal muscle contractions help push blood back (pp.\,90--91). \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\begin{tipbox}[Why Doesn't Pressure Drop to Zero Between Beats? (p.\,81)]
+Arteries are elastic. During systole, they \emph{stretch} to accommodate the ejected blood. During diastole, the arterial walls \emph{recoil}, giving blood an ``extra push.'' This elastic rebound maintains continuous flow even while the ventricle is relaxing---like a water tower maintaining pressure in your pipes even when the pump cycles off.
+\end{tipbox}
+
+\subsection{Flow, Resistance, and Radius}
+Fluid flow is governed by pressure differences and resistance. A key relationship (p.\,15):
+\[
+\text{Flow} \propto \frac{r^4}{\text{(other factors)}}
+\]
+Doubling the radius of a blood vessel increases flow by a factor of \textbf{16} ($2^4$) because resistance drops to $1/16$ (p.\,16). \emph{Small changes in vessel diameter have enormous effects on flow.}
+
+\begin{warnbox}[Radius to the Fourth Power]
+This $r^4$ relationship is why arteriolar constriction/dilation is such a powerful control mechanism. Even a 20\% change in radius changes flow dramatically. This is also why atherosclerosis (narrowing of arteries) is so dangerous---a small reduction in lumen radius causes a disproportionately large drop in flow.
+\end{warnbox}
+
+%=============================================================================
+\section{Capillary Exchange: Diffusion and Bulk Flow}
+%=============================================================================
+
+Two major mechanisms drive exchange across capillary walls (p.\,84):
+
+\subsection{Diffusion}
+\begin{itemize}[nosep]
+    \item O$_2$ and CO$_2$ diffuse directly across endothelial membranes along concentration gradients.
+    \item Water-soluble substances diffuse through \textbf{intercellular clefts} and fused vesicle channels.
+\end{itemize}
+
+\subsection{Bulk Flow (Starling Forces)}
+\begin{keybox}[Starling Forces and Fluid Exchange (pp.\,85--87)]
+Fluid movement across capillary walls depends on the balance of two forces:
+\begin{enumerate}[nosep]
+    \item \textbf{Net filtration pressure (hydrostatic pressure)}: Blood pressure inside capillary ($P_c$) minus hydrostatic pressure of interstitial fluid ($P_i$). Pushes fluid \emph{out}.
+    \item \textbf{Oncotic (colloid osmotic) pressure}: Osmotic pressure from plasma proteins (mainly albumin) that are too large to cross capillary walls. Greater in plasma than interstitial fluid. Pulls fluid \emph{in}. Denoted $\Pi_p$ (plasma) and $\Pi_i$ (interstitial).
+\end{enumerate}
+\textbf{Arterial end} (p.\,87): $P_c = 37$, $P_i = 1$, $\Pi_p = 25$, $\Pi_i = 0$\\
+Net pressure $= (37 - 1) - (25 - 0) = 36 - 25 = +11$ mmHg $\rightarrow$ fluid moves \textbf{out} (filtration).\\[4pt]
+\textbf{Venous end} (p.\,87): $P_c = 17$, $P_i = 1$, $\Pi_p = 25$, $\Pi_i = 0$\\
+Net pressure $= (17 - 1) - (25 - 0) = 16 - 25 = -9$ mmHg $\rightarrow$ fluid moves \textbf{in} (reabsorption).
+\end{keybox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Capillary tube
+    \draw[very thick, RedOrange] (0,1) -- (10,1);
+    \draw[very thick, MidnightBlue] (0,-1) -- (10,-1);
+    
+    \node[font=\small\bfseries] at (0.8,0) {Arterial end};
+    \node[font=\small\bfseries] at (9.2,0) {Venous end};
+    
+    % Arrows out (arterial end)
+    \foreach \x in {1.5, 2.5, 3.5} {
+        \draw[-{Stealth}, thick, RedOrange] (\x, 0.8) -- (\x, 1.8);
+        \draw[-{Stealth}, thick, RedOrange] (\x, -0.8) -- (\x, -1.8);
+    }
+    
+    % Arrows in (venous end)
+    \foreach \x in {7, 8, 9} {
+        \draw[-{Stealth}, thick, MidnightBlue] (\x, 1.8) -- (\x, 0.8);
+        \draw[-{Stealth}, thick, MidnightBlue] (\x, -1.8) -- (\x, -0.8);
+    }
+    
+    % Labels
+    \node[font=\scriptsize, RedOrange, above] at (2.5, 2) {Filtration (out)};
+    \node[font=\scriptsize, MidnightBlue, above] at (8, 2) {Reabsorption (in)};
+    
+    \node[font=\scriptsize] at (2.5, -2.5) {$P_c=37,\ \Pi_p=25$};
+    \node[font=\scriptsize] at (8, -2.5) {$P_c=17,\ \Pi_p=25$};
+    
+    % Flow arrow
+    \draw[-{Stealth}, very thick, gray] (0.5,0) -- (9.5,0);
+    \node[font=\scriptsize, gray, above] at (5,0.2) {Blood flow $\rightarrow$};
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Why Proteins Stay in the Plasma]
+Plasma proteins (especially albumin) are too large to pass through capillary pores. This creates an osmotic ``pull'' (oncotic pressure) that keeps fluid from leaking out indefinitely. At the arterial end, hydrostatic pressure wins (fluid out). At the venous end, hydrostatic pressure has dropped but oncotic pressure hasn't---so osmotic pull wins (fluid in). It's a beautifully balanced filtration--reabsorption cycle.
+\end{tipbox}
+
+\begin{humorbox}[Starling Forces]
+Starling forces are the cardiovascular equivalent of office politics. At the arterial end, management (hydrostatic pressure) pushes everyone out to do fieldwork. At the venous end, the free snacks in the break room (oncotic pressure) pull everyone back in. Not \emph{all} the fluid comes back, though---some wanders off and gets picked up by the lymphatic system, which is basically the lost-and-found of the circulatory system.
+\end{humorbox}
+
+%=============================================================================
+\section{The Lymphatic System}
+%=============================================================================
+
+Not all filtered fluid is reabsorbed at the venous end of capillaries. The \textbf{lymphatic system} collects this excess interstitial fluid (now called \textbf{lymph}) and returns it to the venous blood (p.\,88).
+
+\begin{keybox}[Lymphatic System Functions (pp.\,88--89)]
+\begin{itemize}[nosep]
+    \item Extensive network of vessels collecting excess interstitial fluid.
+    \item Returns lymph to the venous circulation via lymph ducts.
+    \item Key component of the \textbf{immune system}: lymphoid tissues (lymph nodes, spleen, thymus, tonsils) filter lymph and blood, removing viruses, bacteria, damaged cells, and debris.
+    \item Defends against infection and cancer.
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[Edema Connection]
+If the lymphatic system fails to drain excess interstitial fluid (e.g., blocked lymph nodes), fluid accumulates in tissues $\rightarrow$ \textbf{edema} (swelling). Similarly, if plasma protein levels drop (e.g., liver disease reducing albumin production), oncotic pressure falls, less fluid is reabsorbed at the venous end, and edema results.
+\end{warnbox}
+
+%=============================================================================
+\section{Veins and Venous Return}
+%=============================================================================
+
+Blood in veins is at significantly \textbf{lower pressure} than in arteries. How does blood get back to the heart? (pp.\,90--93)
+
+\begin{keybox}[Mechanisms of Venous Return]
+\begin{enumerate}[nosep]
+    \item \textbf{Skeletal muscle pump}: contraction of surrounding skeletal muscles compresses veins, pushing blood toward the heart. \emph{This is the answer to the quick question on p.\,90---option D.}
+    \item \textbf{Smooth muscle contraction} in vein walls decreases diameter, creating pressure.
+    \item \textbf{One-way valves} in veins prevent backflow (p.\,91).
+    \item Residual pressure from arterial recoil and respiratory pressure changes also contribute.
+\end{enumerate}
+\end{keybox}
+
+\begin{humorbox}[Venous Return]
+Veins are the Uber Pool of blood vessels---thin-walled, low-pressure, and entirely reliant on outside help (your leg muscles) to get blood where it needs to go. The valves are there because without them, blood would just pool in your feet like guests who refuse to leave a party.
+\end{humorbox}
+
+%=============================================================================
+\section{Arteriolar Control: Local and Central}
+%=============================================================================
+
+Arterioles are the primary ``control valves'' of the circulatory system (p.\,94).
+
+\subsection{Local Control}
+\begin{itemize}[nosep]
+    \item \textbf{Active hyperemia}: increased tissue metabolism $\rightarrow$ O$_2$ depleted, CO$_2$/metabolites accumulate $\rightarrow$ arterioles \textbf{dilate} to increase flow (p.\,94).
+    \item \textbf{Low O$_2$ / high CO$_2$}: dilate arteriole walls (p.\,95). The reverse (high O$_2$ / low CO$_2$) causes constriction.
+    \item \textbf{Nitric oxide (NO)}: released by endothelial cells $\rightarrow$ \textbf{vasodilation} (p.\,95).
+    \item \textbf{Flow autoregulation}: if blood pressure drops, vessel wall is less stretched $\rightarrow$ smooth muscle contracts less $\rightarrow$ arteriole dilates $\rightarrow$ flow restored (p.\,96).
+\end{itemize}
+
+\subsection{Extrinsic (Central) Control}
+\begin{itemize}[nosep]
+    \item Sympathetic nerves and circulating epinephrine (p.\,97).
+    \item \textbf{Epinephrine can be both a vasodilator and vasoconstrictor} depending on the type of adrenergic receptor present ($\alpha$ vs.\ $\beta$) (pp.\,97--98).
+    \item \textbf{Endothelin}: peptide; major inducer of \textbf{vasoconstriction} (p.\,92).
+    \item Note: vasoconstriction of \textbf{arteries} reduces forward flow; vasoconstriction of \textbf{veins} \emph{increases} forward flow (squeezes more blood back to the heart) (p.\,98).
+\end{itemize}
+
+\begin{keybox}[Blood Pressure Regulation Summary (p.\,92)]
+Blood flow and pressure are regulated by controlling:
+\begin{enumerate}[nosep]
+    \item Cardiac output (HR $\times$ SV)
+    \item Degree of arteriolar constriction/dilation
+    \item Total blood volume
+\end{enumerate}
+The autonomic nervous system and endocrine system coordinate these mechanisms.
+\end{keybox}
+
+\begin{warnbox}[Epinephrine: Dr.\ Jekyll and Mr.\ Hyde (pp.\,97--98)]
+Epinephrine can cause \emph{vasodilation} (via $\beta_2$-adrenergic receptors, e.g., in skeletal muscle---more blood during fight-or-flight) \textbf{or} \emph{vasoconstriction} (via $\alpha$-adrenergic receptors, e.g., in skin/gut---redirecting blood away). Same hormone, opposite effects, depending on receptor type. This is a high-yield exam distinction.
+\end{warnbox}
+
+\begin{tipbox}[Capillary Blood Flow Control (p.\,83)]
+Precapillary sphincters (bands of smooth muscle at capillary entrances) can close off individual capillary branches. This allows tissues to fine-tune which capillary beds are perfused based on local demand. Active tissues get more flow; resting tissues get less.
+\end{tipbox}
+
+%=============================================================================
+\section{Conceptual Quiz Questions}
+%=============================================================================
+
+\begin{enumerate}
+
+\item A patient has a mutation that makes their arterial walls rigid and unable to stretch or recoil. Predict the effect on (a) systolic pressure, (b) diastolic pressure, and (c) the flow pattern between heartbeats. (pp.\,14, 81)
+
+\item Using the Frank--Starling mechanism, explain what happens to stroke volume when a person transitions from lying down to standing up quickly. Why might they feel lightheaded? (pp.\,28--30)
+
+\item A drug blocks $\beta$-adrenergic receptors on cardiac muscle cells (a ``beta-blocker''). Trace the effects on (a) heart rate, (b) force of contraction, (c) cardiac output, and (d) explain the signaling pathway that is disrupted. (pp.\,35--42)
+
+\item The SA node intrinsically fires at $\sim$100 bpm, yet resting heart rate is $\sim$70 bpm. What accounts for this difference? What would happen to resting heart rate if the vagus nerve were severed? (pp.\,32--33, 50)
+
+\item Explain why tetanus (sustained contraction) occurs in skeletal muscle but not in cardiac muscle, despite both using the same basic contractile machinery (actin, myosin, calcium). Your answer must reference the action potential. (pp.\,63--67)
+
+\item A patient presents with an ECG showing a prolonged P--R interval but normal QRS duration and normal T wave. (a) Where in the conduction system is the problem? (b) What functional consequence would this have? (pp.\,52--54, 72)
+
+\item In the capillary exchange system, if plasma albumin concentration drops significantly (e.g., due to liver failure), predict the effect on (a) oncotic pressure, (b) net fluid movement at the arterial and venous ends, and (c) the resulting tissue condition. (pp.\,86--87)
+
+\item A researcher doubles the radius of an arteriole experimentally. By what factor does blood flow change? A second researcher halves the radius of a different arteriole. By what factor does blood flow change? Explain the clinical significance of this relationship. (pp.\,15--16)
+
+\item During intense exercise, cardiac output increases from 5 L/min to 30 L/min. Using the equation $\text{CO} = \text{SV} \times \text{HR}$, is this achievable by increasing heart rate alone? Show your reasoning with numbers. (pp.\,22--24)
+
+\item Explain why vasoconstriction of arterioles \emph{reduces} forward blood flow, while vasoconstriction of veins \emph{increases} forward flow. These seem contradictory---resolve the paradox. (p.\,98)
+
+\item Compare and contrast the mechanism by which $\text{Ca}^{2+}$ triggers contraction in skeletal muscle versus cardiac muscle. Why does cardiac muscle use ``calcium-induced calcium release'' rather than the skeletal muscle mechanism? (p.\,68)
+
+\item A patient's sympathetic nervous system is overactive, chronically releasing excessive norepinephrine. Predict the effects on (a) heart rate, (b) stroke volume, (c) blood vessel diameter in skeletal muscle vs.\ skin, and (d) long-term cardiac health. (pp.\,35--43, 97)
+
+\item Explain the physiological basis for why blood flow is slowest in capillaries despite the heart pumping blood at high pressure. Why is slow capillary flow beneficial? (pp.\,82, 84)
+
+\end{enumerate}
+
+%=============================================================================
+\section{Answer Key}
+%=============================================================================
+
+\begin{enumerate}
+
+\item Rigid arteries cannot stretch during systole, so (a) \textbf{systolic pressure increases} (blood is ejected into a non-compliant tube). They cannot recoil during diastole, so (b) \textbf{diastolic pressure drops toward zero} (no elastic rebound push). (c) Flow becomes pulsatile and intermittent rather than continuous---during diastole, flow would nearly stop because there's no arterial recoil to maintain pressure. This is essentially what happens in atherosclerosis/aging with stiff arteries. (pp.\,14, 81)
+
+\item Standing up suddenly causes blood to pool in the lower extremities due to gravity, \emph{reducing} venous return. Less blood returns to the heart $\rightarrow$ less ventricular filling $\rightarrow$ less stretch of cardiac muscle $\rightarrow$ \textbf{decreased force of contraction} (Frank--Starling) $\rightarrow$ \textbf{decreased stroke volume}. Less blood is pumped to the brain $\rightarrow$ momentary lightheadedness (orthostatic hypotension). The body compensates via sympathetic activation (increased HR and vasoconstriction) within seconds. (pp.\,28--30)
+
+\item Beta-blockers prevent norepinephrine/epinephrine from binding $\beta$-adrenergic receptors $\rightarrow$ no G-protein/cAMP cascade $\rightarrow$ Ca$^{2+}$ slow channels don't open $\rightarrow$ (a) heart rate \emph{decreases} (slower depolarization), (b) force of contraction \emph{decreases} (less Ca$^{2+}$ available), (c) CO = SV $\times$ HR, both decrease $\rightarrow$ \textbf{CO decreases}. (d) Normally: catecholamine + $\beta$ receptor $\rightarrow$ G-protein $\rightarrow$ cAMP $\rightarrow$ opens Ca$^{2+}$ channels $\rightarrow$ faster/stronger depolarization. Beta-blockers interrupt this at the receptor level. (pp.\,35--42)
+
+\item The SA node's intrinsic rate ($\sim$100 bpm) is continuously \emph{suppressed} by \textbf{parasympathetic (vagal) tone}. The vagus nerve releases ACh, which hyperpolarizes SA node cells (increases K$^+$ efflux, decreases Na$^+$/Ca$^{2+}$ permeability), slowing depolarization to $\sim$70 bpm. If the vagus nerve were severed, this tonic inhibition would be removed, and resting heart rate would \emph{increase} toward the intrinsic $\sim$100 bpm. (pp.\,32--33, 50)
+
+\item Skeletal muscle has a \emph{short} AP and refractory period. A second stimulus can arrive before relaxation is complete $\rightarrow$ twitches summate $\rightarrow$ tetanus. Cardiac muscle has a \emph{long} AP (due to the Ca$^{2+}$ plateau phase) and a correspondingly \emph{long} refractory period. The muscle \emph{must} fully relax before another AP can occur, making summation/tetanus impossible. This is essential: cardiac tetanus would mean sustained contraction = no filling = no pumping = death. Both use actin/myosin/Ca$^{2+}$, but the AP duration is the protective difference. (pp.\,63--67)
+
+\item (a) The problem is at the \textbf{AV node}---conduction is slower than normal (first-degree AV block). The P--R interval represents the time from atrial depolarization to ventricular depolarization, and the AV node is where the delay occurs. (b) The ventricles still depolarize normally (QRS is normal) and repolarize normally (T wave is normal), so the heart functions but with a \emph{longer delay} between atrial and ventricular contraction. At mild prolongation, there's minimal clinical consequence; at extreme prolongation, ventricular filling could be affected. (pp.\,52--54, 72)
+
+\item (a) Oncotic pressure \emph{decreases} (fewer plasma proteins to exert osmotic pull). (b) At the arterial end: hydrostatic pressure still dominates $\rightarrow$ filtration continues but is now less opposed by oncotic pressure $\rightarrow$ \emph{more} fluid leaves. At the venous end: the reduced oncotic pressure means less fluid is pulled back in $\rightarrow$ \emph{less} reabsorption. (c) Net excess fluid accumulates in the tissues $\rightarrow$ \textbf{edema} (swelling). This is clinically seen in liver cirrhosis and nephrotic syndrome. (pp.\,86--87)
+
+\item Flow $\propto r^4$. Doubling radius: flow increases by $2^4 = \mathbf{16}$-fold. Halving radius: flow decreases by $(1/2)^4 = 1/16$, or flow drops to \textbf{1/16th} of original. Clinical significance: atherosclerotic plaque reducing vessel radius by even 50\% drops flow to $\sim$6\% of normal---catastrophic. Conversely, vasodilator drugs need only modestly increase radius for large flow improvements. (pp.\,15--16)
+
+\item At rest: CO = 5 L/min. If resting SV $\approx$ 70 mL and HR $\approx$ 72, that gives $\sim$5 L/min. To reach 30 L/min by HR alone: 30,000 mL/70 mL = 429 bpm---physiologically impossible. Maximum HR $\approx$ 200 bpm. At 200 bpm with 70 mL SV: CO = 14 L/min---only 14, not 30. Both SV \emph{and} HR must increase: e.g., SV = 150 mL, HR = 200 bpm $\rightarrow$ CO = 30 L/min. Frank--Starling and sympathetic stimulation increase SV; sympathetic activation increases HR. Both are required. (pp.\,22--24)
+
+\item Arterioles are \emph{upstream} of capillaries. Constricting them increases resistance \emph{before} the capillary bed $\rightarrow$ less blood gets through $\rightarrow$ forward flow \emph{decreases}. Veins are \emph{downstream} reservoirs. Constricting veins \emph{squeezes} the stored blood forward toward the heart $\rightarrow$ increases venous return $\rightarrow$ increases preload $\rightarrow$ Frank--Starling $\rightarrow$ forward flow \emph{increases}. Same action (constriction), opposite effects because of position in the circuit. (p.\,98)
+
+\item In skeletal muscle: AP in T-tubule \emph{directly} opens SR Ca$^{2+}$ channels (mechanical coupling). In cardiac muscle: AP first opens \emph{voltage-gated} Ca$^{2+}$ channels in the T-tubule membrane, allowing extracellular Ca$^{2+}$ to enter; this trigger Ca$^{2+}$ then binds SR receptors, causing a large SR Ca$^{2+}$ release (calcium-induced calcium release). This two-step process gives cardiac muscle \emph{graded} control: the amount of trigger Ca$^{2+}$ (modifiable by sympathetic input via cAMP/channel phosphorylation) determines how much SR Ca$^{2+}$ is released, which controls force of contraction. Skeletal muscle doesn't need this grading---it uses recruitment instead. (p.\,68)
+
+\item (a) HR increases (faster SA node depolarization). (b) SV increases (more Ca$^{2+}$ into cells, stronger contraction, more complete emptying). (c) Skeletal muscle: $\beta_2$ receptors $\rightarrow$ vasodilation (more blood for fight/flight). Skin/gut: $\alpha$ receptors $\rightarrow$ vasoconstriction (blood redirected away). (d) Chronically elevated HR and contractility increases myocardial oxygen demand. Over time: cardiac hypertrophy, increased risk of arrhythmias, hypertension, and eventually heart failure. The heart is being asked to sprint perpetually. (pp.\,35--43, 97)
+
+\item Although the heart generates high pressure, the \emph{total cross-sectional area} of all capillaries combined is enormous (far greater than arteries). For a given flow rate (continuity equation: $A \times v = \text{constant}$), greater total area means lower velocity. This is \emph{by design}: slow flow through capillaries maximizes the \textbf{time available for exchange} of O$_2$, CO$_2$, nutrients, and wastes between blood and tissues. If blood raced through capillaries at arterial speed, diffusion would be insufficient. (pp.\,82, 84)
+
+\end{enumerate}
+
+\end{document}

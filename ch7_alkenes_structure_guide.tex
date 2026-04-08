@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, calc}
+
+\tcbuselibrary{breakable}
+
+\pagestyle{fancy}
+\fancyhead[L]{CHEM 223 -- Structure of Alkenes}
+\fancyhead[R]{Spring 2026}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{RoyalBlue}}{\thesubsection}{1em}{}
+
+\newtcolorbox{keybox}[1][]{colback=blue!5!white, colframe=MidnightBlue, title=#1, breakable}
+\newtcolorbox{warnbox}[1][]{colback=red!5!white, colframe=RedOrange, title=#1, breakable}
+\newtcolorbox{tipbox}[1][]{colback=green!5!white, colframe=OliveGreen, title=#1, breakable}
+\newtcolorbox{humorbox}[1][]{colback=violet!5!white, colframe=Plum, title=#1, breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{MidnightBlue} Chapter 7: Structure of Alkenes}\\[6pt]
+{\large CHEM 223 --- Spring 2026}\\[4pt]
+{\normalsize Pages 1--65 $\mid$ All content derived from lecture slides}
+\end{center}
+\vspace{1em}
+
+%=============================================================
+\section{Alkene Bonding and Structure}
+%=============================================================
+
+Alkenes are hydrocarbons with carbon--carbon double bonds, also known as olefins (``oil-forming gas''). The double bond is the functional group that defines their reactivity (p.\,2).
+
+\subsection{The Double Bond: Sigma + Pi}
+
+A double bond consists of two different bonds (p.\,3):
+
+\begin{keybox}[Bond Dissociation Energies]
+\begin{itemize}[nosep]
+  \item \textbf{Sigma ($\sigma$) bond}: 347 kJ/mol --- very stable, head-on overlap of $\text{sp}^2$ orbitals
+  \item \textbf{Pi ($\pi$) bond}: 246 kJ/mol --- weaker, lateral overlap of unhybridized p orbitals
+  \item \textbf{Combined}: 611 kJ/mol (stronger than the sum implies---but the $\pi$ bond is the reactive weak point)
+  \item The $\pi$ bond is \textbf{more reactive} than the $\sigma$ bond (p.\,3)
+\end{itemize}
+\end{keybox}
+
+\subsection{Orbital Description}
+
+Each double-bonded carbon is $\text{sp}^2$ hybridized with trigonal planar geometry ($\approx 120^\circ$ bond angles). The unhybridized p orbital on each carbon overlaps sideways to form the $\pi$ bond (p.\,4).
+
+\begin{tikzpicture}[scale=0.85]
+  % Left carbon sp2
+  \fill[MidnightBlue!20] (-2,0) circle (0.15);
+  \node[below] at (-2,-0.3) {\small C (sp$^2$)};
+  % Right carbon sp2
+  \fill[MidnightBlue!20] (2,0) circle (0.15);
+  \node[below] at (2,-0.3) {\small C (sp$^2$)};
+  % Sigma bond
+  \draw[very thick, MidnightBlue] (-2,0) -- (2,0);
+  \node[below] at (0,-0.15) {\scriptsize $\sigma$ bond};
+  % Pi bond (top lobe)
+  \draw[thick, RedOrange, decorate, decoration={snake, amplitude=2pt, segment length=8pt}] (-2,0.6) -- (2,0.6);
+  \node[above, RedOrange] at (0,0.75) {\scriptsize $\pi$ bond (p orbital overlap)};
+  % p orbital lobes
+  \draw[thick, RedOrange] (-2,0) -- (-2,1.2);
+  \draw[thick, RedOrange] (-2,0) -- (-2,-1.2);
+  \draw[thick, RedOrange] (2,0) -- (2,1.2);
+  \draw[thick, RedOrange] (2,0) -- (2,-1.2);
+  % Labels on orbitals
+  \foreach \x in {-2,2} {
+    \draw[RedOrange, fill=RedOrange!15] (\x,0.3) ellipse (0.2 and 0.7);
+    \draw[RedOrange, fill=RedOrange!15] (\x,-0.3) ellipse (0.2 and 0.7);
+  }
+  % sp2 bonds (substituents)
+  \draw[thick, MidnightBlue] (-2,0) -- (-3.2,0.8) node[left] {\small R};
+  \draw[thick, MidnightBlue] (-2,0) -- (-3.2,-0.8) node[left] {\small R};
+  \draw[thick, MidnightBlue] (2,0) -- (3.2,0.8) node[right] {\small R};
+  \draw[thick, MidnightBlue] (2,0) -- (3.2,-0.8) node[right] {\small R};
+\end{tikzpicture}
+
+\begin{tipbox}[Why Can't Double Bonds Rotate?]
+To rotate around the C=C axis, you'd have to break the $\pi$ bond (twist the p orbitals out of alignment). That costs $\sim$246 kJ/mol of energy---way too much for casual rotation at room temperature. This is why cis and trans isomers are permanently locked in place, unlike single-bond conformers that spin freely (p.\,6).
+\end{tipbox}
+
+\subsection{Bond Lengths}
+
+$\text{sp}^2$ hybrids have more s character than $\text{sp}^3$, pulling electrons closer to the nucleus. Combined with the $\pi$ overlap pulling carbons together: C=C bond length = 1.33~\AA{} vs.\ C--C single bond = 1.54~\AA{} (p.\,5).
+
+\begin{humorbox}[The Needy Double Bond]
+The double bond is shorter because both carbons are pulling each other closer with that extra $\pi$ bond---like two people who can't stop texting each other. Single bonds are more the ``see you at Thanksgiving'' type.
+\end{humorbox}
+
+%=============================================================
+\section{Nomenclature of Alkenes}
+%=============================================================
+
+\subsection{IUPAC Rules}
+
+\begin{keybox}[Alkene Naming Rules (pp.\,7--9)]
+\begin{enumerate}[nosep]
+  \item Find the \textbf{longest chain containing the double bond}
+  \item Replace \textbf{-ane} with \textbf{-ene}
+  \item Number so the \textbf{double bond gets the lowest number}
+  \item In rings: double bond is assumed between C1 and C2 (p.\,8)
+  \item Multiple double bonds: use \textbf{-diene}, \textbf{-triene}, \textbf{-tetraene} prefixes (p.\,9)
+  \item Double bonds get priority over substituents in numbering (p.\,9)
+\end{enumerate}
+\end{keybox}
+
+\subsection{Alkenes as Substituents}
+
+When the double bond is not in the main chain, the alkene fragment is named as an \textbf{alkenyl group} (e.g., ethenyl = vinyl, 2-propenyl = allyl) (p.\,11).
+
+\subsection{Cis-Trans Nomenclature}
+
+Look at the bulkiest group on each side of the double bond: if they're on the \textbf{same side} $\to$ \textbf{cis}; \textbf{opposite sides} $\to$ \textbf{trans} (p.\,13).
+
+For rings with fewer than 8 carbons, only the \textbf{cis} isomer is stable. The cis prefix is usually omitted for cycloalkenes (p.\,14).
+
+\subsection{E-Z Nomenclature}
+
+When cis/trans is ambiguous (three or four different substituents), use \textbf{E-Z} with CIP priority rules (p.\,15):
+
+\begin{keybox}[E-Z Assignment (pp.\,15--17)]
+\begin{enumerate}[nosep]
+  \item Assign CIP priorities to the two groups on \emph{each} carbon of the double bond
+  \item Compare the \textbf{higher-priority group} on each side:
+  \begin{itemize}[nosep]
+    \item Same side $\to$ \textbf{Z} (\emph{zusammen} = together)
+    \item Opposite sides $\to$ \textbf{E} (\emph{entgegen} = apart)
+  \end{itemize}
+  \item For dienes/polyenes: specify E/Z for \emph{each} double bond with its position number (p.\,17)
+\end{enumerate}
+\end{keybox}
+
+\begin{tipbox}[Z = Ze Zame Zide]
+A mnemonic: \textbf{Z} = ``Ze same side'' (high-priority groups together). \textbf{E} = dEpArt (high-priority groups apart). Not etymologically correct, but it sticks (p.\,15).
+\end{tipbox}
+
+\begin{warnbox}[Cis $\neq$ Z (Always)]
+Cis/trans compares the ``bulkiest'' groups informally. E/Z uses rigorous CIP priorities. A molecule can be \emph{cis} by visual inspection but \emph{E} by CIP rules if the priority assignments differ from what looks ``bulkiest.'' When in doubt, use E/Z---it's unambiguous (p.\,15).
+\end{warnbox}
+
+\begin{humorbox}[German Naming in Organic Chemistry]
+\emph{Zusammen} means ``together'' and \emph{entgegen} means ``opposite'' in German. Because when French (Cahn, Prelog) and British (Ingold) chemists needed new nomenclature, naturally they picked German words. Stereochemistry: uniting Europe one confusing naming convention at a time.
+\end{humorbox}
+
+%=============================================================
+\section{Physical Properties of Alkenes}
+%=============================================================
+
+\begin{keybox}[Alkene Physical Properties (pp.\,19--20)]
+\begin{itemize}[nosep]
+  \item Relatively nonpolar; insoluble in water
+  \item Slightly more polar than alkanes (loosely held $\pi$ electrons)
+  \item Cis alkenes have a \textbf{greater dipole moment} than trans alkenes (p.\,19)
+  \item Densities $\approx 0.6$--$0.7$ g/cm$^3$ (similar to alkanes) (p.\,20)
+  \item Boiling points increase with molecular weight; branching increases volatility (p.\,20)
+\end{itemize}
+\end{keybox}
+
+\begin{tipbox}[Why Cis Is More Polar Than Trans]
+In the trans isomer, the bond dipoles of the two substituents point in opposite directions and largely cancel. In the cis isomer, they point in roughly the same direction and \emph{add}. Same atoms, different geometry, different polarity---geometry matters (p.\,19).
+\end{tipbox}
+
+%=============================================================
+\section{Stability of Alkenes}
+%=============================================================
+
+Alkene stability is measured by \textbf{heats of hydrogenation} (and combustion): a more stable alkene releases \emph{less} energy upon hydrogenation. Key pattern (pp.\,21--23):
+
+\[
+\text{More substituted} = \text{more stable} = \text{lower heat of hydrogenation}
+\]
+
+\begin{keybox}[Stability Hierarchy]
+\[
+\text{tetrasubstituted} > \text{trisubstituted} > \text{disubstituted} > \text{monosubstituted} > \text{unsubstituted}
+\]
+Also: \textbf{trans $>$ cis} for acyclic alkenes (trans has less steric strain) (pp.\,22--23).
+\end{keybox}
+
+\subsection{Conjugated Double Bonds}
+
+When double bonds alternate with single bonds (conjugated system), the $\pi$ electrons are \textbf{delocalized} over the entire system. This delocalization provides extra stabilization called \textbf{resonance energy}. Aromatic rings are the ultimate example (p.\,24).
+
+\subsection{Cycloalkenes and Ring Strain}
+
+\begin{itemize}[nosep]
+  \item Rings of 5+ carbons easily accommodate double bonds (p.\,25)
+  \item \textbf{Cyclopropene}: bond angles forced to $\sim60^\circ$ (ideal: $120^\circ$) $\to$ extremely strained (p.\,26)
+  \item Trans cycloalkenes require $\geq$ 8 carbons; smaller trans rings are too strained (p.\,27)
+\end{itemize}
+
+\subsection{Bredt's Rule}
+
+A bridged bicyclic compound \textbf{cannot} have a double bond at a bridgehead position unless one of the rings contains at least 8 carbon atoms. The bridgehead carbon cannot achieve the planar geometry needed for the $\pi$ bond (p.\,28).
+
+\begin{warnbox}[Bredt's Rule Violations]
+If you ever draw a double bond at a bridgehead of a small bicyclic ring, you've violated Bredt's rule. The carbon can't become $\text{sp}^2$ (planar) while simultaneously being locked in a rigid, pyramidal bridgehead geometry. The $\pi$ bond simply cannot form (p.\,28).
+\end{warnbox}
+
+\begin{humorbox}[Bredt's Rule: The Architectural Code Violation]
+Putting a double bond on a small-ring bridgehead is like trying to install a flat roof on a tent pole. The geometry says no. If you insist, the molecule files a structural complaint and simply doesn't exist.
+\end{humorbox}
+
+%=============================================================
+\section{Elimination Reactions: E1}
+%=============================================================
+
+Elimination reactions are the primary method for forming alkenes from alkyl halides: \textbf{dehydrohalogenation} ($-$HX) (p.\,30).
+
+\subsection{E1 Mechanism}
+
+\begin{keybox}[E1 Reaction (pp.\,31--34)]
+\begin{itemize}[nosep]
+  \item \textbf{Unimolecular}: rate-limiting step involves \emph{one} molecule
+  \item \textbf{Step 1}: Ionization to form carbocation (slow, rate-limiting)
+  \item \textbf{Step 2}: Solvent abstracts a proton adjacent to the carbocation $\to$ $\pi$ bond forms (fast)
+  \item \textbf{Rate} $= k[\text{alkyl halide}]$ (first order)
+\end{itemize}
+Conditions (p.\,34):
+\begin{itemize}[nosep]
+  \item Good ionizing solvent (alcohol, water)
+  \item No strong base present
+  \item Tertiary substrate preferred; secondary is slower
+\end{itemize}
+\end{keybox}
+
+\begin{tikzpicture}[>=Stealth, thick,
+  box/.style={draw, rounded corners, fill=#1, minimum height=0.8cm, align=center, font=\small}]
+  \node[box=red!10] (rh) at (0,0) {R--X};
+  \node[box=orange!10] (carb) at (4,0) {R$^+$ + X$^-$};
+  \node[box=green!10] (alk) at (8.5,0) {Alkene + H$^+$};
+  \draw[->] (rh) -- node[above, font=\scriptsize] {Step 1} node[below, font=\scriptsize, RedOrange] {Slow} (carb);
+  \draw[->] (carb) -- node[above, font=\scriptsize] {Step 2: $-$H$^+$} node[below, font=\scriptsize, OliveGreen] {Fast} (alk);
+\end{tikzpicture}
+
+\subsection{E1 vs.\ S\textsubscript{N}1 Competition}
+
+E1 and S\textsubscript{N}1 share the \textbf{same rate-limiting step} (carbocation formation) and the \textbf{same intermediate}. They always compete. This is why neither E1 nor S\textsubscript{N}1 are ideal synthetic pathways---you get mixtures (p.\,35).
+
+\subsection{Rearrangements in E1}
+
+Just like S\textsubscript{N}1, carbocation intermediates can undergo hydride or methyl shifts to form more stable cations \emph{before} the proton is removed to make the alkene (p.\,36).
+
+\subsection{Zaitsev's Rule}
+
+When multiple elimination products are possible, the \textbf{most substituted alkene} (most stable) is the major product (p.\,38).
+
+\begin{keybox}[Zaitsev's Rule]
+The major elimination product has the \textbf{most substituted} double bond.\\
+Why? More substituted = more stable = lower-energy transition state leading to it = formed faster (p.\,38).
+\end{keybox}
+
+\begin{tipbox}[Zaitsev = ``Take the Road Most Traveled'']
+Among all the protons that \emph{could} be removed, losing the one that creates the most substituted alkene is energetically favored. Think of it as the reaction choosing the most thermodynamically comfortable product (p.\,38).
+\end{tipbox}
+
+%=============================================================
+\section{Elimination Reactions: E2}
+%=============================================================
+
+\begin{keybox}[E2 Reaction (pp.\,40--41)]
+\begin{itemize}[nosep]
+  \item \textbf{Bimolecular}: proton abstraction, $\pi$ bond formation, and leaving group departure all happen in \textbf{one concerted step}
+  \item Requires a \textbf{strong base}
+  \item \textbf{Rate} $= k[\text{alkyl halide}][\text{base}]$ (second order)
+  \item Reactivity: 3$^\circ$ $>$ 2$^\circ$ $>$ 1$^\circ$ (more substituted alkene product = lower $E_a$)
+  \item Zaitsev's rule applies: more substituted alkene predominates (p.\,41)
+\end{itemize}
+\end{keybox}
+
+\subsection{Hofmann Products (Anti-Zaitsev)}
+
+\textbf{Bulky bases} (e.g., potassium tert-butoxide) can't easily reach the proton that would give the Zaitsev product. Instead, they grab the more accessible proton, yielding the \textbf{least substituted} alkene---the \textbf{Hofmann product} (p.\,43).
+
+\begin{warnbox}[Zaitsev vs.\ Hofmann: Check the Base]
+\begin{itemize}[nosep]
+  \item Normal-sized strong base (NaOH, NaOEt) $\to$ \textbf{Zaitsev product} (most substituted)
+  \item Bulky strong base (KOtBu) $\to$ \textbf{Hofmann product} (least substituted)
+\end{itemize}
+This is a high-frequency exam question. The base's \emph{size} flips the product selectivity (p.\,43).
+\end{warnbox}
+
+\subsection{Stereochemistry of E2: Anti-Coplanar Requirement}
+
+\begin{keybox}[Anti-Coplanar Geometry (pp.\,44--47)]
+\begin{itemize}[nosep]
+  \item The H and the leaving group must be \textbf{anti-coplanar} ($\theta = 180^\circ$) for E2 to proceed
+  \item This alignment allows the forming $\pi$ bond's orbitals to overlap in the transition state
+  \item Minimizes steric interaction between the base and the leaving group
+  \item Results in \textbf{stereospecific} products: a given substrate produces only \emph{one} alkene stereoisomer (p.\,47)
+\end{itemize}
+\end{keybox}
+
+\begin{tikzpicture}[scale=1.0]
+  % Newman projection showing anti-coplanar
+  \draw[thick] (0,0) circle (1);
+  % Front carbon bonds
+  \draw[thick] (0,0) -- (0,1.5) node[above] {\small H};
+  \draw[thick] (0,0) -- (-1.3,-0.75) node[below left] {\small R$_1$};
+  \draw[thick] (0,0) -- (1.3,-0.75) node[below right] {\small R$_2$};
+  % Back carbon bonds
+  \draw[thick] (0,-1) -- (0,-2.2) node[below] {\small X};
+  \draw[thick] (-0.87,0.5) -- (-1.7,1.0) node[above left] {\small R$_3$};
+  \draw[thick] (0.87,0.5) -- (1.7,1.0) node[above right] {\small R$_4$};
+  % Labels
+  \node[MidnightBlue] at (3.5,0) {H and X are};
+  \node[MidnightBlue] at (3.5,-0.5) {\textbf{anti-coplanar}};
+  \node[MidnightBlue] at (3.5,-1.0) {($180^\circ$ apart)};
+  % angle arc
+  \draw[thick, RedOrange, -{Stealth}] (0,1.2) arc[start angle=90, end angle=-90, radius=1.2] node[midway, right, font=\scriptsize] {$180^\circ$};
+\end{tikzpicture}
+
+\subsection{E2 in Cyclohexane Systems}
+
+In cyclohexane rings, anti-coplanar geometry requires \textbf{both} the hydrogen and the leaving group to be in \textbf{axial positions} (diaxial, anti-periplanar). The ring must flip to the chair conformer that places both groups axial (p.\,48).
+
+\begin{warnbox}[Axial, Not Equatorial!]
+If the leaving group is equatorial in the lowest-energy chair, the ring \textbf{must flip} to place it axial before E2 can occur. If flipping is impossible (e.g., locked ring system), E2 is blocked from that hydrogen. This is a classic exam trap: students assume the most stable chair = the reactive chair. Wrong---the \emph{diaxial} chair is the reactive one (p.\,48).
+\end{warnbox}
+
+\begin{humorbox}[Musical Chairs, Chemistry Edition]
+In cyclohexane E2, the H and X have to both be standing up (axial) at the same time---like two people at a concert who both need to be in the front row. If only one has a front-row ticket (axial), the show doesn't start. Flip the chairs until they're both up front.
+\end{humorbox}
+
+%=============================================================
+\section{E1 vs.\ E2: Comparison}
+%=============================================================
+
+\begin{keybox}[E1 vs.\ E2 (p.\,50)]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\bfseries}l p{5.5cm} p{5.5cm}}
+\toprule
+Feature & \textbf{E1} & \textbf{E2} \\
+\midrule
+Base & Weak (not in rate law) & Strong (required) \\
+Rate law & $k[\text{R-X}]$ & $k[\text{R-X}][\text{base}]$ \\
+Mechanism & 2 steps (carbocation) & 1 step (concerted) \\
+Solvent & Good ionizing solvent needed & Polarity less important \\
+Substrate & 3$^\circ$ $>$ 2$^\circ$ & 3$^\circ$ $>$ 2$^\circ$ $>$ 1$^\circ$ \\
+Rearrangements & Yes & No \\
+Stereochemistry & Not stereospecific & Anti-coplanar required \\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+%=============================================================
+\section{Substitution vs.\ Elimination: The Big Picture}
+%=============================================================
+
+All four reactions (S\textsubscript{N}1, S\textsubscript{N}2, E1, E2) compete with similar substrates. Predicting which one wins is the central challenge (p.\,51).
+
+\begin{keybox}[Decision Framework (pp.\,51--54)]
+\textbf{Primary alkyl halides:}
+\begin{itemize}[nosep]
+  \item Usually undergo \textbf{S\textsubscript{N}2} (unhindered, good for back-side attack)
+  \item Strong bulky base can force E2
+\end{itemize}
+\textbf{Tertiary alkyl halides:}
+\begin{itemize}[nosep]
+  \item \textbf{Cannot} do S\textsubscript{N}2 (too hindered)
+  \item Strong base $\to$ \textbf{E2}
+  \item Weak nucleophile / protic solvent $\to$ mixture of \textbf{S\textsubscript{N}1 + E1}
+\end{itemize}
+\textbf{Secondary alkyl halides} (hardest to predict):
+\begin{itemize}[nosep]
+  \item Strong nucleophile with limited basicity (I$^-$, Br$^-$) $\to$ \textbf{S\textsubscript{N}2}
+  \item Bulky strong base $\to$ \textbf{E2}
+  \item Weak nucleophile / protic solvent $\to$ \textbf{S\textsubscript{N}1 + E1} mixture
+\end{itemize}
+\textbf{Temperature}: high $T$ favors elimination; low $T$ favors substitution (p.\,53).
+\end{keybox}
+
+\begin{tikzpicture}[
+  >=Stealth,
+  decision/.style={draw, diamond, aspect=2, fill=yellow!15, align=center, font=\small, inner sep=2pt},
+  result/.style={draw, rounded corners, fill=#1, align=center, font=\small, minimum height=0.7cm},
+  arr/.style={->, thick}
+]
+  \node[decision] (start) at (0,0) {Substrate?};
+  
+  \node[decision] (pri) at (-5,-2) {Strong\\Nu/Base?};
+  \node[decision] (sec) at (0,-2) {Strong\\Nu/Base?};
+  \node[decision] (ter) at (5,-2) {Strong\\Base?};
+  
+  \draw[arr] (start) -- node[above left, font=\scriptsize] {1$^\circ$} (pri);
+  \draw[arr] (start) -- node[left, font=\scriptsize] {2$^\circ$} (sec);
+  \draw[arr] (start) -- node[above right, font=\scriptsize] {3$^\circ$} (ter);
+  
+  % Primary outcomes
+  \node[result=green!15] (sn2a) at (-6.5,-4) {S\textsubscript{N}2};
+  \node[result=orange!15] (sn1a) at (-3.5,-4) {S\textsubscript{N}1/E1\\(forced)};
+  \draw[arr] (pri) -- node[left, font=\scriptsize] {Yes} (sn2a);
+  \draw[arr] (pri) -- node[right, font=\scriptsize] {No} (sn1a);
+  
+  % Secondary outcomes
+  \node[result=green!15] (sn2b) at (-1.5,-4) {S\textsubscript{N}2 or E2};
+  \node[result=orange!15] (sn1b) at (1.5,-4) {S\textsubscript{N}1/E1};
+  \draw[arr] (sec) -- node[left, font=\scriptsize] {Yes} (sn2b);
+  \draw[arr] (sec) -- node[right, font=\scriptsize] {No} (sn1b);
+  
+  % Tertiary outcomes
+  \node[result=blue!15] (e2) at (3.5,-4) {E2};
+  \node[result=orange!15] (e1) at (6.5,-4) {S\textsubscript{N}1/E1};
+  \draw[arr] (ter) -- node[left, font=\scriptsize] {Yes} (e2);
+  \draw[arr] (ter) -- node[right, font=\scriptsize] {No} (e1);
+\end{tikzpicture}
+
+\begin{tipbox}[The 2-Second Triage]
+\begin{enumerate}[nosep]
+  \item \textbf{What's the substrate?} (1$^\circ$, 2$^\circ$, 3$^\circ$) --- this eliminates options
+  \item \textbf{Strong base/nucleophile present?} --- if yes, bimolecular (S\textsubscript{N}2 or E2); if no, unimolecular (S\textsubscript{N}1 or E1)
+  \item \textbf{Bulky base?} --- tips toward E2 over S\textsubscript{N}2
+  \item \textbf{Temperature?} --- high favors elimination
+\end{enumerate}
+\end{tipbox}
+
+\begin{humorbox}[The Four-Way Intersection]
+S\textsubscript{N}1, S\textsubscript{N}2, E1, and E2 all arrive at the same intersection with different GPS instructions. The substrate is the traffic light: green for primary (S\textsubscript{N}2 cruises through), yield for secondary (everyone's confused), and red for tertiary (S\textsubscript{N}2 can't enter, E2 takes the bypass). The base is the traffic cop directing everyone else.
+\end{humorbox}
+
+%=============================================================
+\section{Dehydration of Alcohols}
+%=============================================================
+
+Alcohols can form alkenes through \textbf{acid-catalyzed dehydration} ($-\text{H}_2\text{O}$), using concentrated $\text{H}_2\text{SO}_4$ or $\text{H}_3\text{PO}_4$ (p.\,56).
+
+\begin{keybox}[Dehydration Mechanism (E1-like) --- pp.\,57--58]
+\begin{enumerate}[nosep]
+  \item \textbf{Protonation} of the hydroxyl group (fast equilibrium): $\text{R-OH} + \text{H}^+ \to \text{R-OH}_2^+$
+  \item \textbf{Ionization} to carbocation (rate-limiting): $\text{R-OH}_2^+ \to \text{R}^+ + \text{H}_2\text{O}$
+  \item \textbf{Deprotonation} to give alkene (fast)
+\end{enumerate}
+\textbf{Reactivity}: $3^\circ > 2^\circ > 1^\circ$ (mirrors carbocation stability)\\
+\textbf{Zaitsev's rule} applies: most substituted alkene is major product (p.\,58)\\
+\textbf{Rearrangements} can occur (carbocation intermediate!) (p.\,58)
+\end{keybox}
+
+\begin{tipbox}[Why Protonate First?]
+$\text{OH}^-$ is a terrible leaving group (strong base). But $\text{H}_2\text{O}$? Excellent leaving group (neutral, stable). Acid converts the bad leaving group into a good one. It's like convincing a stubborn employee to quit by offering a great severance package---suddenly, leaving looks attractive (p.\,57).
+\end{tipbox}
+
+%=============================================================
+\section{Industrial Alkene Synthesis}
+%=============================================================
+
+\begin{itemize}[nosep]
+  \item \textbf{Catalytic cracking}: heating long-chain alkanes with a catalyst to produce small alkenes. Good for industrial scale, not lab scale (p.\,59).
+  \item \textbf{Dehydrogenation}: removal of $\text{H}_2$ from an alkane. Unfavorable $\Delta H$ but favorable $\Delta S$ (at high temperature, entropy wins) (p.\,60).
+\end{itemize}
+
+%=============================================================
+\section{Elements of Unsaturation (Index of Hydrogen Deficiency)}
+%=============================================================
+
+Each ``element of unsaturation'' reduces the hydrogen count by 2. Double bonds, triple bonds, and rings all count (p.\,61).
+
+\begin{keybox}[Calculating Unsaturation (pp.\,62--65)]
+For a hydrocarbon $\text{C}_n\text{H}_x$:
+\[
+\text{Degree of unsaturation} = \frac{(2n + 2) - x}{2}
+\]
+\textbf{Heteroatom adjustments} (p.\,64):
+\begin{itemize}[nosep]
+  \item \textbf{Halogens}: count as hydrogen (subtract from H count or add to it)
+  \item \textbf{Oxygen}: ignore (doesn't change C:H ratio)
+  \item \textbf{Nitrogen}: add 1 to the hydrogen count (nitrogen is trivalent, acts like half a carbon)
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[Unsaturation Can't Distinguish Types]
+2 degrees of unsaturation could mean: 2 double bonds, 2 rings, 1 ring + 1 double bond, or 1 triple bond. The formula tells you \emph{how many}, not \emph{what kind}. You need additional data (IR, NMR, etc.) to determine the actual structure (p.\,63).
+\end{warnbox}
+
+\begin{tipbox}[Quick Heteroatom Rules]
+\begin{itemize}[nosep]
+  \item \textbf{Halogen $\to$ pretend it's H}. $\text{C}_4\text{H}_7\text{Cl}$ $\to$ treat as $\text{C}_4\text{H}_8$
+  \item \textbf{O $\to$ ignore}. $\text{C}_4\text{H}_8\text{O}$ $\to$ treat as $\text{C}_4\text{H}_8$
+  \item \textbf{N $\to$ subtract 1 H per N}. $\text{C}_4\text{H}_{11}\text{N}$ $\to$ treat as $\text{C}_4\text{H}_{10}$ (saturated $\to$ 0 unsaturation) (p.\,65)
+\end{itemize}
+\end{tipbox}
+
+\begin{humorbox}[Counting Unsaturation: The Budget Analogy]
+Calculating unsaturation is like balancing a checkbook. You expected $(2n+2)$ hydrogens (the full budget), but you only have $x$ (actual balance). Every 2 hydrogens you're ``short'' is one unit of unsaturation. Halogens are loose change that counts as hydrogen. Oxygen is sales tax---irrelevant to the count. Nitrogen is that friend who always brings a plus-one: add one hydrogen per nitrogen.
+\end{humorbox}
+
+%=============================================================
+\section{Conceptual Quiz Questions}
+%=============================================================
+
+\begin{enumerate}
+
+\item 2-bromo-3-methylbutane is treated with ethanol at moderate temperature. Draw the mechanism, including any rearrangement, and predict the major product(s). Is this E1 or E2? Justify your answer based on the conditions. (pp.\,31--36)
+
+\item A student claims that trans-cyclohexene can exist for a 6-membered ring. Use the concept of ring strain and Bredt's rule to explain why this is incorrect. At what ring size does a trans cycloalkene become stable? (pp.\,27--28)
+
+\item Given 2-bromopentane and two different bases---NaOEt and KO\emph{t}Bu---predict the major alkene product with each base. Explain the structural reason for the different outcomes. (pp.\,41, 43)
+
+\item Draw a Newman projection of a cyclohexane derivative showing the anti-coplanar arrangement required for E2 elimination. Explain why the leaving group \emph{must} be axial, not equatorial. (pp.\,44--48)
+
+\item Calculate the degrees of unsaturation for: (a) $\text{C}_8\text{H}_8$, (b) $\text{C}_5\text{H}_9\text{BrO}$, (c) $\text{C}_6\text{H}_{13}\text{N}$. For each, propose at least two possible structural features that could account for the unsaturation. (pp.\,62--65)
+
+\item Explain why E1 and S\textsubscript{N}1 always compete with each other. What structural feature makes both reactions share the same rate-limiting step? Under what conditions would you expect more elimination than substitution? (pp.\,35, 37, 53)
+
+\item A tertiary alkyl halide is treated with NaCN in DMSO. A student predicts S\textsubscript{N}2 because CN$^-$ is a strong nucleophile. Identify the error and predict what actually happens. (pp.\,41--42, 51)
+
+\item Rank the following alkenes by stability: (i) 1-butene, (ii) \emph{trans}-2-butene, (iii) \emph{cis}-2-butene, (iv) 2-methylpropene. Explain your ranking using heats of hydrogenation. (pp.\,21--23)
+
+\item Explain why dehydration of alcohols follows the order 3$^\circ$ $>$ 2$^\circ$ $>$ 1$^\circ$ in terms of the mechanism. Why is an acid catalyst required? What would happen if you tried to dehydrate an alcohol with a strong base instead? (pp.\,56--58)
+
+\item A student performs E2 on \emph{cis}-1-bromo-4-\emph{tert}-butylcyclohexane and gets a different product than from the \emph{trans} isomer. Explain how the locked chair conformation of the \emph{tert}-butyl group controls which hydrogen is eliminated. (p.\,48)
+
+\item Explain why $\pi$ bonds are more reactive than $\sigma$ bonds despite the overall C=C bond being stronger than C--C. Relate your answer to bond dissociation energies and orbital overlap. (p.\,3)
+
+\item Why does conjugation stabilize alkenes? Use the concept of electron delocalization to explain why 1,3-butadiene is more stable than two isolated ethene molecules. (p.\,24)
+
+\end{enumerate}
+
+%=============================================================
+\section{Answer Key}
+%=============================================================
+
+\begin{enumerate}
+
+\item Ethanol is a weak base and a polar protic solvent $\to$ conditions favor \textbf{E1} (and competing S\textsubscript{N}1). Step 1: C--Br ionizes to form a 2$^\circ$ carbocation at C-2. Step 2: Check for rearrangement---a hydride shift from C-3 to C-2 gives a 3$^\circ$ carbocation (more stable). Step 3: Ethanol abstracts a proton from C-3 or C-1 of the rearranged cation. By Zaitsev's rule, the major product is the most substituted alkene: 2-methylbut-2-ene. Rearrangement occurs because the 3$^\circ$ cation is more stable than the initial 2$^\circ$ cation (pp.\,31--36, 38).
+
+\item A trans double bond in a 6-membered ring would require the two hydrogens (or substituents) across the ring to be on opposite sides. The ring rigidity forces severe angle strain---the p orbitals can't align properly for $\pi$ overlap in a trans configuration with only 6 carbons. Trans cycloalkenes become stable when the ring has $\geq 8$ carbons, providing enough flexibility for the trans geometry. Bredt's rule similarly restricts double bonds at bridgeheads of small rings (pp.\,27--28).
+
+\item With \textbf{NaOEt} (normal-sized strong base): Zaitsev product $\to$ \textbf{2-pentene} (more substituted, major). With \textbf{KO\emph{t}Bu} (bulky strong base): the bulky base can't access the internal proton easily $\to$ Hofmann product $\to$ \textbf{1-pentene} (less substituted, major). The tert-butoxide's steric bulk forces it to abstract the more accessible terminal proton (pp.\,41, 43).
+
+\item In the Newman projection, the H on the front carbon and X on the back carbon must be anti (180$^\circ$ apart). In a cyclohexane chair, this anti-coplanar geometry is only achievable when both H and X are in \textbf{axial} positions (one ``up,'' one ``down'' on adjacent carbons). Equatorial groups are gauche (60$^\circ$) to each other, not anti---so the orbital alignment for $\pi$ bond formation in the transition state is impossible from equatorial positions (pp.\,44--48).
+
+\item (a) $\text{C}_8\text{H}_8$: Max H = $2(8)+2 = 18$; DoU $= (18-8)/2 = 5$. Could be: benzene ring (4 DoU) + 1 double bond; or a naphthalene-like fragment. (b) $\text{C}_5\text{H}_9\text{BrO}$: Treat Br as H, ignore O $\to$ $\text{C}_5\text{H}_{10}$; Max H = 12; DoU $= (12-10)/2 = 1$. One ring or one double bond. (c) $\text{C}_6\text{H}_{13}\text{N}$: Add 1H for N $\to$ $\text{C}_6\text{H}_{14}$; Max H = 14; DoU $= (14-14)/2 = 0$. Fully saturated (no rings, no double bonds) (pp.\,62--65).
+
+\item Both E1 and S\textsubscript{N}1 require \textbf{carbocation formation} as the rate-limiting first step. Once the carbocation forms, the fast second step determines the product: nucleophile attack (S\textsubscript{N}1) or proton loss (E1). Since both pathways branch from the \emph{same intermediate}, they always compete. Higher temperature favors elimination (entropy-driven: more molecules = more disorder in products) (pp.\,35, 37, 53).
+
+\item The error: 3$^\circ$ substrates are \textbf{too sterically hindered for S\textsubscript{N}2}---regardless of nucleophile strength. CN$^-$ in DMSO (polar aprotic) is a strong nucleophile \emph{and} a moderate base. Since S\textsubscript{N}2 is impossible on a 3$^\circ$ substrate, and DMSO doesn't promote ionization well, the likely reaction is \textbf{E2 elimination} (the strong base promotes concerted elimination) (pp.\,41--42, 51).
+
+\item Stability order: \textbf{(ii) \emph{trans}-2-butene $>$ (iv) 2-methylpropene $\approx$ (iii) \emph{cis}-2-butene $>$ (i) 1-butene}. Trans-2-butene is disubstituted with less steric strain. 2-methylpropene is disubstituted. Cis-2-butene is disubstituted but with steric strain between the cis methyl groups. 1-butene is monosubstituted (least stable, highest heat of hydrogenation). More substituted $\to$ more hyperconjugative stabilization $\to$ lower heat of hydrogenation (pp.\,21--23).
+
+\item The mechanism is E1-like. OH$^-$ is a terrible leaving group (strong base). Protonation by acid converts $-\text{OH}$ into $-\text{OH}_2^+$ (water), which is an excellent leaving group. Water then departs to form a carbocation. 3$^\circ$ alcohols react fastest because they form the most stable carbocations. 1$^\circ$ alcohols are slowest (unstable 1$^\circ$ cations). Using a strong base instead of acid would perform an E2-type elimination directly (deprotonation of a $\beta$-hydrogen while OH leaves)---but without protonation, OH$^-$ won't leave, so the reaction may not proceed efficiently (pp.\,56--58).
+
+\item The tert-butyl group is always equatorial (too large to go axial). In the \emph{trans} isomer, the bromine is forced axial (trans to equatorial tert-butyl) $\to$ anti-coplanar H is available for E2. In the \emph{cis} isomer, bromine is equatorial $\to$ no axial H is anti-coplanar $\to$ the ring must find a different H (or E2 is much slower). The locked chair controls which protons are accessible for elimination, giving different products or different rates (p.\,48).
+
+\item The C=C double bond (total: 611 kJ/mol) is stronger than C--C (347 kJ/mol), but this total includes the $\sigma$ bond (347) + $\pi$ bond (246). The $\pi$ bond alone is weaker than the $\sigma$ bond. It's more reactive because $\pi$ electrons are in a diffuse orbital above/below the plane---more exposed to electrophiles. Reactivity depends on the weakest component of the bond, not the total (p.\,3).
+
+\item In 1,3-butadiene, the p orbitals on all four carbons can overlap continuously, delocalizing the $\pi$ electrons across the entire molecule. This delocalization lowers the total energy (resonance energy) compared to two isolated ethene molecules where the $\pi$ electrons are confined to two-carbon segments. Delocalization spreads electron density over a larger area, reducing electron-electron repulsion and stabilizing the system (p.\,24).
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,51 @@
+I have a PDF file named X in the current directory containing organic chemistry material. I want you to work only with pages 50–61 of this PDF. Ignore all other pages completely.
+
+The relevant section includes the following topics (as titled in the document):
+
+Cyclohexane: Chair Conformer
+
+Cyclohexane: Boat Conformer
+
+Cyclohexane: Conformational Energy
+
+Axial and Equatorial Positions
+
+Drawing These Conformers
+
+Monosubstituted Cyclohexane: Axial and Equatorial
+
+Very Bulky Groups
+
+Cyclohexane Conformations Practice
+
+Objectives
+
+Help me build clear conceptual intuition, not just memorization.
+
+Stay strictly within the conceptual boundaries of pages 50–61.
+
+Use illustrative examples where helpful, but do not introduce external topics beyond what is covered in those pages.
+
+For every concept you explain, explicitly include a cross-reference to the corresponding location in the original document (e.g., page number and section heading).
+
+The explanation should help with deep understanding, long-term retention, and recall.
+
+Output Requirements
+
+Produce the entire output in LaTeX format, ready to paste directly into Overleaf and compile into a PDF.
+
+Structure the document with clear sections and subsections.
+
+Use diagrams in LaTeX where helpful (e.g., simple schematic chair conformations using TikZ if appropriate).
+
+After the explanations, generate a set of conceptual quiz questions that test understanding (not just recall).
+
+Include an answer key with concise but insight-driven explanations.
+
+Constraints
+
+Do not use information from outside pages 50–61.
+
+Do not expand beyond the conceptual scope of the listed topics.
+
+Focus on intuition, visualization, energy reasoning, and spatial thinking.

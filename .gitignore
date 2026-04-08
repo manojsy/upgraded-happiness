@@ -1,0 +1,17 @@
+# PDFs (private/large)
+*.pdf
+
+# Python virtual environment (recreate from requirements.txt)
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Backup files
+*.bak
