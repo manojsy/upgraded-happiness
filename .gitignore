@@ -1,6 +1,10 @@
 # PDFs (private/large)
 *.pdf
 
+# Generated output (study guides and Anki decks)
+*.tex
+*.csv
+
 # Python virtual environment (recreate from requirements.txt)
 .venv/
 
