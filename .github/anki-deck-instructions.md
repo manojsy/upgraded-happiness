@@ -23,7 +23,7 @@ When the user says **"create anki deck from [PDF] for [name]"**, follow this wor
 | Page range | No | Entire PDF |
 | Meta cards | No | Off (opt-in with "with meta cards") |
 | Card count | No | 120 |
-| Deck name | No | `STEM-Core` |
+| Deck name | No | Auto-generated unique descriptive name |
 
 If the student name is missing, **ask before proceeding** — do not guess.
 
@@ -32,7 +32,8 @@ If the student name is missing, **ask before proceeding** — do not guess.
 1. **Find the PDF** in the workspace using `file_search`.
 2. **Extract text** from the specified page range (or entire PDF) using PyMuPDF (`fitz`). Use the Python executable at `C:/Chem/.venv/Scripts/python.exe`. Pages are 0-indexed internally but the user references them 1-indexed.
 3. **Generate a single `.csv` file** following the output rules below.
-4. **Save to `C:\Chem\anki\`** with a descriptive filename (see File Naming Convention).
+4. **Generate a matching `.apkg` package** from that CSV for reliable Anki import.
+5. **Save to `C:\Chem\anki\`** with descriptive, timestamped names (see File Naming Convention).
 
 ## CSV Output Format (STRICT)
 
@@ -42,7 +43,33 @@ If the student name is missing, **ask before proceeding** — do not guess.
 - Wrap **every** field in double quotes (`"`).
 - Escape internal quotes by doubling them (`""`).
 - Use `<br>` in the `Back` field for line breaks.
-- `Deck` column MUST be `STEM-Core` (unless user overrides).
+- `Deck` column MUST use a **unique, descriptive deck name** for each generated deck.
+
+## Deck Naming (MANDATORY)
+
+Do not reuse a shared deck like `STEM-Core` unless the user explicitly requests it.
+
+Default deck naming pattern:
+
+`<Student>::<Topic>::<YYYY_MM_DD_HHMM>`
+
+Examples:
+- `Aathira::Module13_Mixtures_Solutions::2026_04_11_1946`
+- `Anusha::Ch6_Nucleophilic_Substitution::2026_04_12_0910`
+
+Rules:
+- Must be descriptive of the deck content (topic/chapter).
+- Must be unique per generation (timestamp or equivalent unique suffix).
+- Keep one deck name per generated file.
+
+## APKG Export (MANDATORY)
+
+Because some Anki CSV imports can ignore per-row `Deck` values and send cards to `Default`, always export a matching `.apkg` and prefer importing that package.
+
+Required behavior:
+- Produce both `.csv` and `.apkg` outputs.
+- `.apkg` must preserve the same deck name used in CSV.
+- Recommend `.apkg` to the user as the primary import artifact.
 
 ## Tag Ontology (MANDATORY on EVERY card)
 
@@ -175,19 +202,25 @@ If any check fails, regenerate silently.
 
 ## File Naming Convention
 
-Use lowercase, underscore-separated names: `{topic}_{student}.csv`
+Use lowercase, underscore-separated names with timestamps:
+
+`{topic}_{student}_{yyyy_mm_dd_hhmm}.csv`
+
+Also emit:
+
+`{topic}_{student}_{yyyy_mm_dd_hhmm}.apkg`
 
 Examples:
-- `ch5_stereochem_aathira.csv`
-- `ch6_nucleophilic_substitution_anusha.csv`
-- `topic6_brain_nervous_system_aathira.csv`
-- `ch3_lecture_part1_anusha.csv`
+- `ch5_stereochem_aathira_2026_04_11_1946.csv`
+- `ch5_stereochem_aathira_2026_04_11_1946.apkg`
+- `topic6_brain_nervous_system_anusha_2026_04_12_0910.csv`
+- `topic6_brain_nervous_system_anusha_2026_04_12_0910.apkg`
 
 ## Quick Reference: Full Generation Prompt Template
 
 When the user says "create anki deck from [PDF] for [name]", treat it as this implicit request:
 
-> Extract text from [PDF] (all pages, or pages [X]–[Y] if specified). Infer the course name and semester from the filename or ask if unclear. Generate a complete Anki-importable CSV with 120 flashcards following all rules: mandatory student tag for [name], five-category tag ontology, strict difficulty distribution (24/30/30/24/12), non-decreasing difficulty order, PDF-only source of truth, equation robustness guard. Save as a `.csv` file in `C:\Chem\anki\`.
+> Extract text from [PDF] (all pages, or pages [X]–[Y] if specified). Infer the course name and semester from the filename or ask if unclear. Generate a complete Anki-importable deck with 120 flashcards following all rules: mandatory student tag for [name], five-category tag ontology, strict difficulty distribution (24/30/30/24/12), non-decreasing difficulty order, PDF-only source of truth, equation robustness guard, and a unique descriptive deck name. Save both `.csv` and `.apkg` in `C:\Chem\anki\`.
 
 ### What NOT to Do
 

@@ -4,6 +4,13 @@
 # Generated output (study guides and Anki decks)
 *.tex
 *.csv
+*.png
+*.apkg
+*.log
+
+# Temporary scan workspace artifacts (keep reusable scripts in tools/)
+temp_scan/*.py
+temp_scan/*.txt
 
 # Python virtual environment (recreate from requirements.txt)
 .venv/
